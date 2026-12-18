@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import pageHtml from '../fragments/login.html?raw';
+---
+
+<BaseLayout
+  title="Login | Pillar & Pew"
+  description="Log in to your Pillar & Pew account"
+>
+  <Fragment set:html={pageHtml} />
+  <script slot="scripts" is:inline src="/scripts/login.js"></script>
+</BaseLayout>

@@ -1,0 +1,110 @@
+<section class="py-20 px-4 max-w-2xl mx-auto">
+    <div class="text-center mb-12">
+        <h1 class="text-4xl md:text-5xl font-black uppercase mb-4">Create Account</h1>
+        <p class="text-xl text-gray-600">Join the conversation and engage with our community</p>
+    </div>
+    <div id="successMessage" class="success-message">
+        <div class="flex items-center">
+            <i data-feather="check-circle" class="w-6 h-6 mr-3"></i>
+            <span>Account created successfully! Redirecting to login...</span>
+        </div>
+    </div>
+    <form id="registrationForm" class="bg-white border-2 border-black p-8 md:p-12">
+        <div class="mb-6">
+            <label for="firstName" class="block font-bold mb-2 uppercase text-sm">
+                First Name <span class="text-red-600">*</span>
+            </label>
+            <input
+                type="text"
+                id="firstName"
+                name="firstName"
+                class="form-input"
+                required
+                placeholder="Enter your first name"
+            >
+            <div class="error-message" id="firstNameError">Please enter your first name</div>
+        </div>
+        <div class="mb-6">
+            <label for="lastName" class="block font-bold mb-2 uppercase text-sm">
+                Last Name <span class="text-red-600">*</span>
+            </label>
+            <input
+                type="text"
+                id="lastName"
+                name="lastName"
+                class="form-input"
+                required
+                placeholder="Enter your last name"
+            >
+            <div class="error-message" id="lastNameError">Please enter your last name</div>
+        </div>
+        <div class="mb-6">
+            <label for="email" class="block font-bold mb-2 uppercase text-sm">
+                Email Address <span class="text-red-600">*</span>
+            </label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-input"
+                required
+                placeholder="your.email@example.com"
+            >
+            <div class="error-message" id="emailError">Please enter a valid email address</div>
+        </div>
+        <div class="mb-6">
+            <label for="password" class="block font-bold mb-2 uppercase text-sm">
+                Password <span class="text-red-600">*</span>
+            </label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                class="form-input"
+                required
+                placeholder="Create a strong password"
+                minlength="8"
+            >
+            <div class="password-strength">
+                <div class="password-strength-bar" id="passwordStrengthBar"></div>
+            </div>
+            <div class="error-message" id="passwordError">Password must be at least 8 characters</div>
+            <p class="text-sm text-gray-600 mt-2">Use at least 8 characters with letters and numbers</p>
+        </div>
+        <div class="mb-6">
+            <label for="confirmPassword" class="block font-bold mb-2 uppercase text-sm">
+                Confirm Password <span class="text-red-600">*</span>
+            </label>
+            <input
+                type="password"
+                id="confirmPassword"
+                name="confirmPassword"
+                class="form-input"
+                required
+                placeholder="Re-enter your password"
+            >
+            <div class="error-message" id="confirmPasswordError">Passwords do not match</div>
+        </div>
+        <div class="mb-6">
+            <p class="text-sm text-gray-600 mb-4">
+                By creating an account, you agree to engage respectfully and follow our community guidelines.
+            </p>
+        </div>
+        <button
+            type="submit"
+            id="submitBtn"
+            class="w-full bg-red-600 hover:bg-red-700 text-white px-8 py-4 font-bold uppercase tracking-wider transition"
+        >
+            Create Account
+        </button>
+        <div class="mt-6 text-center">
+            <p class="text-gray-600">
+                Already have an account?
+                <a href="/login.html" class="text-red-600 font-bold hover:underline">Log In</a>
+            </p>
+        </div>
+    </form>
+    <div class="mt-8 text-center text-sm text-gray-600">
+        <p>Your information is stored securely and will never be shared with third parties.</p>
+    </div>
+</section>

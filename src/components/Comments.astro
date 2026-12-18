@@ -1,0 +1,61 @@
+---
+interface Props {
+  articleId: string;
+}
+
+const { articleId } = Astro.props;
+const redirect = `articles/${articleId}.html`;
+---
+
+<section class="py-12 px-4 bg-gray-50">
+  <div class="comment-section">
+    <h2 class="text-3xl font-black uppercase mb-8">Comments</h2>
+
+    <div id="successMessage" class="success-message" style="display: none;">
+      ✓ Your comment has been submitted and is awaiting moderation!
+    </div>
+
+    <div class="comment-form" id="commentForm">
+      <div id="loginRequired" style="display: none; background: #fee2e2; border-left: 4px solid #c8102e; padding: 1.5rem; margin-bottom: 1.5rem;">
+        <h3 class="text-xl font-bold mb-2" style="color: #991b1b;">Login Required to Comment</h3>
+        <p style="color: #7f1d1d; margin-bottom: 1rem;">
+          You must be logged in to leave a comment. Please log in or create an account.
+        </p>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+          <a
+            href={`/login.html?redirect=${redirect}`}
+            style="background: #c8102e; color: white; padding: 0.75rem 1.5rem; text-decoration: none; font-weight: bold; display: inline-block;"
+            >Login</a
+          >
+          <a
+            href="/register.html"
+            style="border: 2px solid #c8102e; color: #c8102e; padding: 0.75rem 1.5rem; text-decoration: none; font-weight: bold; display: inline-block;"
+            >Create Account</a
+          >
+        </div>
+      </div>
+
+      <h3 class="text-xl font-bold mb-4">Leave a Comment</h3>
+
+      <form id="newCommentForm">
+        <textarea id="commentText" class="comment-input" placeholder="Share your thoughts..." required></textarea>
+        <div class="comment-meta">
+          <input type="text" id="commentName" placeholder="Display Name *" required readonly />
+          <input type="email" id="commentEmail" placeholder="Email (never shown)" readonly />
+        </div>
+        <button type="submit" class="comment-submit" id="submitComment">Post Comment</button>
+        <p class="privacy-note">
+          Your email will never be displayed publicly. Comments are moderated and will appear after approval.
+        </p>
+      </form>
+    </div>
+
+    <div class="comment-count" id="commentCount">0 Comments</div>
+    <div id="commentsList">
+      <div class="no-comments">
+        <p class="text-lg font-bold mb-2">No comments yet</p>
+        <p>Be the first to share your thoughts!</p>
+      </div>
+    </div>
+  </div>
+</section>

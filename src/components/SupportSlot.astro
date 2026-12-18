@@ -1,0 +1,24 @@
+---
+import { site } from '../config';
+
+interface Props {
+  paymentLink?: string;
+  label?: string;
+}
+
+const link = Astro.props.paymentLink || site.stripePaymentLink;
+const label = Astro.props.label ?? 'Support this work';
+---
+
+{
+  link && (
+    <aside class="support-slot" data-support-slot>
+      <a
+        href={link}
+        class="inline-block bg-black text-white px-8 py-3 font-bold uppercase tracking-wider hover:bg-gray-900 transition"
+      >
+        {label}
+      </a>
+    </aside>
+  )
+}

@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+env:
+  ASTRO_TELEMETRY_DISABLED: 1
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run verify
+
+  # Deploys dist/ to Hostinger only after a green build on main, and only
+  # once the FTPS/SFTP secrets exist. Until then this job skips the upload
+  # and still succeeds, so pull requests and the first main builds stay green.
+  deploy:
+    name: Deploy to Hostinger
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Upload dist/ over FTPS or SFTP
+        env:
+          HOSTINGER_FTP_HOST: ${{ secrets.HOSTINGER_FTP_HOST }}
+          HOSTINGER_FTP_USERNAME: ${{ secrets.HOSTINGER_FTP_USERNAME }}
+          HOSTINGER_FTP_PASSWORD: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
+          HOSTINGER_FTP_PORT: ${{ secrets.HOSTINGER_FTP_PORT }}
+          HOSTINGER_FTP_REMOTE_DIR: ${{ secrets.HOSTINGER_FTP_REMOTE_DIR }}
+          HOSTINGER_FTP_PROTOCOL: ${{ secrets.HOSTINGER_FTP_PROTOCOL }}
+        run: |
+          if [ -z "$HOSTINGER_FTP_HOST" ] || [ -z "$HOSTINGER_FTP_USERNAME" ] || [ -z "$HOSTINGER_FTP_PASSWORD" ]; then
+            echo "Hostinger secrets are not configured. Skipping deploy."
+            echo "Add HOSTINGER_FTP_HOST, HOSTINGER_FTP_USERNAME, and HOSTINGER_FTP_PASSWORD to enable it."
+            exit 0
+          fi
+          sudo apt-get update
+          sudo apt-get install -y lftp
+          python3 << 'PY'
+          import os
+          from pathlib import Path
+
+          host = os.environ["HOSTINGER_FTP_HOST"]
+          user = os.environ["HOSTINGER_FTP_USERNAME"]
+          password = os.environ["HOSTINGER_FTP_PASSWORD"]
+          protocol = (os.environ.get("HOSTINGER_FTP_PROTOCOL") or "ftps").lower()
+          port = os.environ.get("HOSTINGER_FTP_PORT") or ("22" if protocol == "sftp" else "21")
+          remote = os.environ.get("HOSTINGER_FTP_REMOTE_DIR") or "public_html"
+
+          lines = [
+              "set net:max-retries 2",
+              "set net:timeout 20",
+          ]
+          if protocol == "sftp":
+              lines.append("set sftp:auto-confirm yes")
+              lines.append(f"open -p {port} sftp://{host}")
+          else:
+              lines += [
+                  "set ftp:ssl-force true",
+                  "set ftp:ssl-protect-data true",
+                  "set ssl:verify-certificate no",
+                  "set ftp:passive-mode true",
+                  f"open -p {port} {host}",
+              ]
+          lines += [
+              f"user {user} {password}",
+              f"mirror -R --verbose dist {remote}",
+              "bye",
+          ]
+          Path("/tmp/lftp.script").write_text("\n".join(lines) + "\n")
+          PY
+          lftp -f /tmp/lftp.script
+          rm -f /tmp/lftp.script

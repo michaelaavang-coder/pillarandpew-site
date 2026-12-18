@@ -1,0 +1,32 @@
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+
+const articles = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/articles' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    /** Shown on the essay and in cards. Falls back to a formatted `date`. */
+    dateLabel: z.string().optional(),
+    cardDate: z.string().optional(),
+    category: z.enum(['philosophy', 'catholic-truth', 'guns-gear', 'hot-takes']),
+    excerpt: z.string(),
+    readTime: z.string(),
+    featured: z.boolean().default(false),
+    commentsEnabled: z.boolean().default(false),
+    author: z.string().optional(),
+    subtitle: z.string().optional(),
+    /** Feather icon name for cards. */
+    icon: z.string().default('book-open'),
+    /** Short label on category cards, e.g. "Philosophy" or "Shooting Sports". */
+    badge: z.string().optional(),
+    keywords: z.string().optional(),
+    /** Extra meta chip, e.g. "21 citations". */
+    metaNote: z.string().optional(),
+    /** Stripe Payment Link for this essay. Overrides the site-wide link. */
+    paymentLink: z.string().optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { articles };

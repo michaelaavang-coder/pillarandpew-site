@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import pageHtml from '../fragments/essentially-human.html?raw';
+---
+
+<BaseLayout
+  title="Essentially Human | Pillar & Pew"
+  description="What defines human being in an age of artificial intelligence? Examining the question through classical philosophy and Christian thought."
+>
+  <Fragment set:html={pageHtml} />
+</BaseLayout>

@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import pageHtml from '../fragments/submit.html?raw';
+---
+
+<BaseLayout
+  title="Submit Your Piece | Pillar & Pew"
+  description="Submit your article to Pillar & Pew. Bold writing on philosophy, Catholic thought, firearms, and culture."
+>
+  <Fragment set:html={pageHtml} />
+</BaseLayout>

@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import pageHtml from '../fragments/contact.html?raw';
+---
+
+<BaseLayout
+  title="Contact Us | Pillar & Pew"
+  description="Get in touch with Pillar & Pew. Reach out for questions, article submissions, or general inquiries."
+>
+  <Fragment set:html={pageHtml} />
+</BaseLayout>
