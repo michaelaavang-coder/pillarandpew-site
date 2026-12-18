@@ -1,27 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArticleCard from '../components/ArticleCard.astro';
-import { categories } from '../data/categories';
+import { categories, categoryOrder } from '../data/categories';
 import { getArticles } from '../lib/articles';
 import { site } from '../config';
 
 const articles = (await getArticles()).filter((article) => article.data.featured);
-const pillars = [
-  {
-    category: categories.philosophy,
-    blurb: 'Deep dives into classical thought and modern applications',
-  },
-  {
-    category: categories['catholic-truth'],
-    blurb: 'Unapologetic defense of the Faith',
-  },
-];
+const pillars = categoryOrder.map((id) => categories[id]);
 ---
 
 <BaseLayout
-  title="Pillar & Pew | Faith & Reason"
+  title="Pillar & Pew | Philosophy, Art, Mysticism & Tradition"
   description={site.description}
-  keywords="philosophy, Catholic thought, natural law, theology, classical philosophy"
+  keywords="philosophy, art, mysticism, tradition, Catholic thought, natural law"
 >
   <div
     id="welcomeBanner"
@@ -39,7 +30,7 @@ const pillars = [
           PILLAR &amp; PEW
         </h1>
         <h2 class="text-2xl md:text-3xl font-bold text-red-500 mb-8">
-          Faith, Reason, and Catholic Philosophy
+          Philosophy, Art, Mysticism, and Tradition
         </h2>
         <div class="flex gap-4 justify-center flex-wrap">
           <a href="#articles" class="bg-red-600 hover:bg-red-700 text-white px-8 py-3 rounded-none font-bold uppercase tracking-wider transition">Read the Latest</a>
@@ -55,22 +46,22 @@ const pillars = [
   <section class="py-20 px-4 max-w-4xl mx-auto" id="about">
     <h2 class="text-4xl font-black uppercase mb-8 text-center">What is <span class="text-red-600">Pillar &amp; Pew</span>?</h2>
     <p class="text-xl text-center mb-12">
-      Serious ideas without the academic theatre. A hub for bold writing that stands firm like pillars: deep dives into philosophy and distilled Catholic thought.
+      Serious ideas without the academic theatre. Writing that stands on four pillars: philosophy, art, mysticism, and tradition.
     </p>
     <div class="h-1 bg-gradient-to-r from-black via-red-600 to-black my-16"></div>
   </section>
 
   <section class="py-16 bg-gray-100">
-    <div class="max-w-4xl mx-auto px-4">
+    <div class="max-w-6xl mx-auto px-4">
       <h2 class="text-4xl font-black uppercase mb-12 text-center">The <span class="text-red-600">Core Pillars</span></h2>
-      <div class="grid md:grid-cols-2 gap-8">
+      <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-8">
         {
           pillars.map((pillar) => (
             <div class="bg-white p-8 shadow-lg border-t-4 border-red-600">
-              <i data-feather={pillar.category.icon} class="w-12 h-12 mb-4 text-red-600" />
-              <h3 class="text-2xl font-bold mb-3">{pillar.category.title}</h3>
+              <i data-feather={pillar.icon} class="w-12 h-12 mb-4 text-red-600" />
+              <h3 class="text-2xl font-bold mb-3">{pillar.title}</h3>
               <p class="mb-4">{pillar.blurb}</p>
-              <a href={pillar.category.href} class="text-red-600 font-bold hover:underline">
+              <a href={pillar.href} class="text-red-600 font-bold hover:underline">
                 Explore →
               </a>
             </div>
@@ -115,21 +106,31 @@ const pillars = [
   </section>
 
   <section class="py-20 bg-gray-100">
-    <div class="max-w-4xl mx-auto px-4">
+    <div class="max-w-6xl mx-auto px-4">
       <h2 class="text-4xl font-black uppercase mb-8 text-center">Who Can <span class="text-red-600">Contribute</span>?</h2>
       <p class="text-xl text-center mb-12">
         Serious writers from all backgrounds and skill levels who value truth, reason, and principled discourse are welcome to contribute.
       </p>
-      <div class="grid md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+      <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-8">
         <div class="text-center">
           <i data-feather="book-open" class="w-10 h-10 mx-auto mb-4 text-red-600"></i>
           <h3 class="font-bold mb-2">Philosophers</h3>
-          <p class="text-sm">Deep thinkers exploring timeless truths</p>
+          <p class="text-sm">Writers on being, knowledge, and the good</p>
         </div>
         <div class="text-center">
-          <i data-feather="heart" class="w-10 h-10 mx-auto mb-4 text-red-600"></i>
-          <h3 class="font-bold mb-2">Educated Catholics and Orthodox</h3>
-          <p class="text-sm">Those with enough love of history and philosophy to understand their faith</p>
+          <i data-feather="feather" class="w-10 h-10 mx-auto mb-4 text-red-600"></i>
+          <h3 class="font-bold mb-2">Artists</h3>
+          <p class="text-sm">Writers on making, beauty, and the imagination</p>
+        </div>
+        <div class="text-center">
+          <i data-feather="sun" class="w-10 h-10 mx-auto mb-4 text-red-600"></i>
+          <h3 class="font-bold mb-2">Contemplatives</h3>
+          <p class="text-sm">Writers on prayer and the interior life</p>
+        </div>
+        <div class="text-center">
+          <i data-feather="anchor" class="w-10 h-10 mx-auto mb-4 text-red-600"></i>
+          <h3 class="font-bold mb-2">Heirs of the Tradition</h3>
+          <p class="text-sm">Writers on Scripture, the Fathers, and the liturgy</p>
         </div>
       </div>
     </div>
@@ -168,7 +169,7 @@ const pillars = [
           <div class="w-full h-48 bg-gradient-to-br from-gray-800 to-black flex items-center justify-center">
             <div class="text-center">
               <i data-feather="book-open" class="w-16 h-16 mx-auto mb-2 text-red-600"></i>
-              <p class="text-white font-bold">Philosophy &amp; Reason</p>
+              <p class="text-white font-bold">Philosophy</p>
             </div>
           </div>
           <div class="p-6">
@@ -179,7 +180,7 @@ const pillars = [
         </article>
       </div>
       <p class="text-center mt-10 text-sm text-gray-500">
-        Browse by pillar:&nbsp;<a href="/philosophy.html" class="text-red-600 font-bold hover:underline">Philosophy &amp; Reason</a>&nbsp;·&nbsp;<a href="/catholic-truth.html" class="text-red-600 font-bold hover:underline">Catholic Truth</a>
+        Browse by pillar:&nbsp;<a href="/philosophy.html" class="text-red-600 font-bold hover:underline">Philosophy</a>&nbsp;·&nbsp;<a href="/art.html" class="text-red-600 font-bold hover:underline">Art</a>&nbsp;·&nbsp;<a href="/mysticism.html" class="text-red-600 font-bold hover:underline">Mysticism</a>&nbsp;·&nbsp;<a href="/tradition.html" class="text-red-600 font-bold hover:underline">Tradition</a>
       </p>
     </div>
   </section>
@@ -189,7 +190,7 @@ const pillars = [
     <div class="space-y-4">
       <details class="border-b border-gray-300 pb-4">
         <summary class="font-bold text-lg cursor-pointer">What topics are accepted?</summary>
-        <p class="mt-2">Pillar &amp; Pew publishes philosophy and Catholic thought: natural law, classical reason, theology, and the questions those traditions still answer.</p>
+        <p class="mt-2">Pillar &amp; Pew publishes essays on four pillars: philosophy, art, mysticism, and tradition.</p>
       </details>
       <details class="border-b border-gray-300 pb-4">
         <summary class="font-bold text-lg cursor-pointer">What's the comment policy?</summary>

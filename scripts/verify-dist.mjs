@@ -10,6 +10,9 @@ function phrase(parts) {
 const required = [
   'index.html',
   'philosophy.html',
+  'art.html',
+  'mysticism.html',
+  'tradition.html',
   'catholic-truth.html',
   'guidelines.html',
   'submit.html',
@@ -86,6 +89,9 @@ if (sitemap.length === 0) failures.push('missing sitemap xml');
 if (failures.length === 0) {
   const index = read('index.html');
   const philosophy = read('philosophy.html');
+  const art = read('art.html');
+  const mysticism = read('mysticism.html');
+  const tradition = read('tradition.html');
   const catholic = read('catholic-truth.html');
   const guidelines = read('guidelines.html');
   const submit = read('submit.html');
@@ -105,23 +111,33 @@ if (failures.length === 0) {
     if (haystack.includes(needle)) failures.push(`${label} still contains ${needle}`);
   };
 
-  expect(index, 'Faith, Reason, and Catholic Philosophy', 'index hero');
-  expect(index, 'Faith &amp; Reason', 'index title');
+  expect(index, 'Philosophy, Art, Mysticism, and Tradition', 'index hero');
+  expect(index, 'Philosophy, Art, Mysticism &amp; Tradition', 'index title');
   expect(index, 'articles/theologians-of-the-future.html', 'index');
   expect(index, '/essentially-human.html', 'index');
+  expect(index, '/philosophy.html', 'index pillars');
+  expect(index, '/art.html', 'index pillars');
+  expect(index, '/mysticism.html', 'index pillars');
+  expect(index, '/tradition.html', 'index pillars');
   expect(index, '/index.html#about', 'index header');
   expect(index, '/index.html#articles', 'index header');
-  expect(index, 'Philosophy &amp; Reason', 'index pillars');
-  expect(index, 'Catholic Truth', 'index pillars');
-  expect(philosophy, 'articles/theologians-of-the-future.html', 'philosophy');
   expect(philosophy, 'articles/aquinas-natural-law-2026.html', 'philosophy');
   expect(philosophy, 'articles/limits-of-liberal-democracy.html', 'philosophy');
   expect(philosophy, 'articles/the-juridical-animal.html', 'philosophy');
   expect(philosophy, '/essentially-human.html', 'philosophy');
-  expect(catholic, 'Catholic Truth', 'catholic truth');
-  expect(guidelines, 'Philosophy & Classical Thought', 'guidelines');
-  expect(guidelines, 'Catholic & Orthodox Thought', 'guidelines');
-  expect(submit, 'Philosophy and Catholic thought', 'submit');
+  reject(philosophy, 'articles/theologians-of-the-future.html', 'philosophy');
+  expect(tradition, 'articles/theologians-of-the-future.html', 'tradition');
+  expect(art, 'Essays coming soon', 'art');
+  expect(mysticism, 'Essays coming soon', 'mysticism');
+  expect(catholic, 'url=/tradition.html', 'catholic redirect');
+  expect(catholic, 'href="/tradition.html"', 'catholic redirect link');
+  expect(guidelines, '>Philosophy<', 'guidelines');
+  expect(guidelines, '>Art<', 'guidelines');
+  expect(guidelines, '>Mysticism<', 'guidelines');
+  expect(guidelines, '>Tradition<', 'guidelines');
+  expect(submit, 'Philosophy, art, mysticism, or tradition', 'submit');
+  reject(index, 'Catholic Truth', 'index');
+  reject(index, 'Philosophy &amp; Reason', 'index');
   reject(philosophy, 'article-demo-with-comments.html', 'philosophy');
   reject(index, 'yourdomain.com/misty-forest.avif', 'index');
   reject(index, 'og:image', 'index');

@@ -1,13 +1,22 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import CategoryPage from '../components/CategoryPage.astro';
-import { categories } from '../data/categories';
-import { getArticles } from '../lib/articles';
-
-const category = categories['catholic-truth'];
-const articles = (await getArticles()).filter((article) => article.data.category === 'catholic-truth');
+// The former Catholic Truth pillar now lives under Tradition.
+// Kept so the previously published URL still resolves.
+const destination = '/tradition.html';
 ---
 
-<BaseLayout title={category.pageTitle} description={category.metaDescription}>
-  <CategoryPage category={category} articles={articles} />
-</BaseLayout>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tradition | Pillar & Pew</title>
+    <link rel="canonical" href="https://pillarandpew.com/tradition.html" />
+    <meta http-equiv="refresh" content={`0; url=${destination}`} />
+    <script is:inline define:vars={{ destination }}>
+      location.replace(destination);
+    </script>
+  </head>
+  <body>
+    <p><a href={destination}>Continue to Tradition</a></p>
+  </body>
+</html>

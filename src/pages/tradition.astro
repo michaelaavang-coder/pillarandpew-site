@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CategoryPage from '../components/CategoryPage.astro';
+import { categories } from '../data/categories';
+import { getArticles } from '../lib/articles';
+
+const category = categories.tradition;
+const articles = (await getArticles()).filter((article) => article.data.category === 'tradition');
+---
+
+<BaseLayout title={category.pageTitle} description={category.metaDescription}>
+  <CategoryPage category={category} articles={articles} />
+</BaseLayout>

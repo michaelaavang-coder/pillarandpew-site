@@ -9,7 +9,7 @@ const articles = defineCollection({
     /** Shown on the essay and in cards. Falls back to a formatted `date`. */
     dateLabel: z.string().optional(),
     cardDate: z.string().optional(),
-    category: z.enum(['philosophy', 'catholic-truth']),
+    category: z.enum(['philosophy', 'art', 'mysticism', 'tradition']),
     excerpt: z.string(),
     readTime: z.string(),
     featured: z.boolean().default(false),
@@ -18,7 +18,7 @@ const articles = defineCollection({
     subtitle: z.string().optional(),
     /** Feather icon name for cards. */
     icon: z.string().default('book-open'),
-    /** Short label on category cards, e.g. "Philosophy" or "Catholic Truth". */
+    /** Short label on category cards, e.g. "Philosophy" or "Tradition". */
     badge: z.string().optional(),
     keywords: z.string().optional(),
     /** Extra meta chip, e.g. "21 citations". */
