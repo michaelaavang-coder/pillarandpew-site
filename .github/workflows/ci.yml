@@ -103,7 +103,7 @@ jobs:
               ]
           lines += [
               f"user {user} {password}",
-              f"mirror -R --verbose dist {remote}",
+              f"mirror -R --delete --verbose --exclude-glob .htaccess --exclude-glob .well-known/ --exclude-glob cgi-bin/ dist {remote}",
               "bye",
           ]
           Path("/tmp/lftp.script").write_text("\n".join(lines) + "\n")
