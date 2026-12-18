@@ -115,6 +115,12 @@ if (failures.length === 0) {
   };
 
   expect(index, 'Philosophy, Culture, Mysticism, and Tradition', 'index hero');
+  expect(index, 'What topics are accepted?', 'faq');
+  expect(index, 'How do I submit an essay?', 'faq');
+  expect(index, 'How do I reach the editors?', 'faq');
+  expect(index, '/submit.html', 'faq submit');
+  expect(index, '/contact.html', 'faq contact');
+  reject(index, 'published weekly', 'faq');
   expect(index, 'Philosophy, Culture, Mysticism &amp; Tradition', 'index title');
   expect(index, 'articles/theologians-of-the-future.html', 'index');
   expect(index, '/essentially-human.html', 'index');
