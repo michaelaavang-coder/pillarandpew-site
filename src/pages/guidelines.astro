@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import pageHtml from '../fragments/guidelines.html?raw';
+---
+
+<BaseLayout
+  title="Submission Guidelines | Pillar & Pew"
+  description="Guidelines for submitting articles to Pillar & Pew. Learn our standards and expectations for contributors."
+  keywords="submission guidelines, writing standards, contributor guidelines, Pillar and Pew"
+>
+  <Fragment set:html={pageHtml} />
+</BaseLayout>

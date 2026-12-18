@@ -1,0 +1,31 @@
+---
+/** About and Articles point at the homepage anchors so they work from every page. */
+const links = [
+  { href: '/index.html', label: 'Home' },
+  { href: '/index.html#about', label: 'About' },
+  { href: '/index.html#articles', label: 'Articles' },
+  { href: '/submit.html', label: 'Submit' },
+  { href: '/contact.html', label: 'Contact' },
+];
+---
+
+<nav class="nav-wrapper">
+  <div class="nav-container">
+    <a href="/index.html" class="logo">PILLAR<span class="amp">&</span>PEW</a>
+    <div class="nav-links">
+      {links.map((link) => <a href={link.href}>{link.label}</a>)}
+      <span class="user-welcome" id="userWelcome" hidden></span>
+      <a href="#" id="logoutBtn" class="logout-link" hidden>Logout</a>
+      <a href="/login.html" class="login-link" id="loginLink">Login</a>
+    </div>
+    <button class="mobile-menu-button" id="mobile-menu-btn" aria-label="Toggle mobile menu" type="button">
+      <i data-feather="menu"></i>
+    </button>
+  </div>
+  <div class="mobile-menu hidden" id="mobile-menu">
+    {links.map((link) => <a href={link.href}>{link.label}</a>)}
+    <span class="mobile-user-welcome" id="mobileUserWelcome" hidden></span>
+    <a href="#" id="mobileLogoutBtn" class="logout-link" hidden>Logout</a>
+    <a href="/login.html" class="login-link" id="mobileLoginLink">Login</a>
+  </div>
+</nav>

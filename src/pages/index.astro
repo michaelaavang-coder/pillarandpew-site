@@ -1,0 +1,234 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { categories } from '../data/categories';
+import { getArticles } from '../lib/articles';
+import { site } from '../config';
+
+const articles = (await getArticles()).filter((article) => article.data.featured);
+const pillars = [
+  {
+    category: categories.philosophy,
+    blurb: 'Deep dives into classical thought and modern applications',
+  },
+  {
+    category: categories['catholic-truth'],
+    blurb: 'Unapologetic defense of the Faith',
+  },
+  {
+    category: categories['guns-gear'],
+    blurb: 'Practical takes on firearms and tactical equipment',
+  },
+  {
+    category: categories['hot-takes'],
+    blurb: 'Bold commentary on current issues',
+  },
+];
+---
+
+<BaseLayout
+  title="Pillar & Pew | Faith, Reason & Readiness"
+  description={site.description}
+  keywords="philosophy, Catholic apologetics, firearms, shooting sports, natural law, conservative commentary"
+>
+  <div
+    id="welcomeBanner"
+    style="display: none; background: linear-gradient(135deg, #c8102e 0%, #a00d26 100%); color: white; padding: 1rem 2rem; text-align: center; font-weight: bold; box-shadow: 0 2px 10px rgba(0,0,0,0.2);"
+  >
+    <i data-feather="user-check" style="width: 20px; height: 20px; display: inline-block; vertical-align: middle; margin-right: 8px;"></i>
+    <span id="welcomeMessage"></span>
+  </div>
+
+  <section class="relative h-screen bg-black overflow-hidden">
+    <div class="absolute inset-0 bg-red-900 opacity-20"></div>
+    <div class="relative h-full flex items-center justify-center text-center px-4">
+      <div class="max-w-4xl mx-auto">
+        <h1 class="font-montserrat text-6xl md:text-8xl font-black uppercase text-white mb-4 tracking-tighter">
+          PILLAR &amp; PEW
+        </h1>
+        <h2 class="text-2xl md:text-3xl font-bold text-red-500 mb-8">
+          Reason, Philosophy, Catholic Polemics - and Shooting Sports Hot Takes
+        </h2>
+        <div class="flex gap-4 justify-center flex-wrap">
+          <a href="#articles" class="bg-red-600 hover:bg-red-700 text-white px-8 py-3 rounded-none font-bold uppercase tracking-wider transition">Read the Latest</a>
+          <a href="/submit.html" class="border-2 border-white hover:bg-white hover:text-black text-white px-8 py-3 rounded-none font-bold uppercase tracking-wider transition">Submit Your Piece</a>
+        </div>
+      </div>
+    </div>
+    <div class="absolute bottom-10 left-0 right-0 flex justify-center">
+      <i data-feather="chevron-down" class="text-white animate-bounce w-12 h-12"></i>
+    </div>
+  </section>
+
+  <section class="py-20 px-4 max-w-4xl mx-auto" id="about">
+    <h2 class="text-4xl font-black uppercase mb-8 text-center">What is <span class="text-red-600">Pillar &amp; Pew</span>?</h2>
+    <p class="text-xl text-center mb-12">
+      Serious ideas without the academic theatre. A hub for bold writing that stands firm like pillars: deep dives into philosophy, distilled Catholic thought, and fun takes on firearms, gear, and shooting sports.
+    </p>
+    <div class="h-1 bg-gradient-to-r from-black via-red-600 to-black my-16"></div>
+  </section>
+
+  <section class="py-16 bg-gray-100">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-4xl font-black uppercase mb-12 text-center">The <span class="text-red-600">Core Pillars</span></h2>
+      <div class="grid md:grid-cols-4 gap-8">
+        {
+          pillars.map((pillar) => (
+            <div class="bg-white p-8 shadow-lg border-t-4 border-red-600">
+              <i data-feather={pillar.category.icon} class="w-12 h-12 mb-4 text-red-600" />
+              <h3 class="text-2xl font-bold mb-3">{pillar.category.title}</h3>
+              <p class="mb-4">{pillar.blurb}</p>
+              <a href={pillar.category.href} class="text-red-600 font-bold hover:underline">
+                Explore →
+              </a>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 max-w-4xl mx-auto px-4">
+    <h2 class="text-4xl font-black uppercase mb-12 text-center">How It <span class="text-red-600">Works</span></h2>
+    <div class="space-y-12">
+      <div class="flex items-start">
+        <div class="bg-red-600 text-white w-12 h-12 flex items-center justify-center font-bold text-xl mr-6 flex-shrink-0">1</div>
+        <div>
+          <h3 class="text-2xl font-bold mb-2">Browse Articles</h3>
+          <p>Find content by topic or search for specific interests</p>
+        </div>
+      </div>
+      <div class="flex items-start">
+        <div class="bg-red-600 text-white w-12 h-12 flex items-center justify-center font-bold text-xl mr-6 flex-shrink-0">2</div>
+        <div>
+          <h3 class="text-2xl font-bold mb-2">Read &amp; Engage</h3>
+          <p>Comment, share, and discuss with fellow readers</p>
+        </div>
+      </div>
+      <div class="flex items-start">
+        <div class="bg-red-600 text-white w-12 h-12 flex items-center justify-center font-bold text-xl mr-6 flex-shrink-0">3</div>
+        <div>
+          <h3 class="text-2xl font-bold mb-2">Submit Writing</h3>
+          <p>Contribute your own principled perspectives</p>
+        </div>
+      </div>
+      <div class="flex items-start">
+        <div class="bg-red-600 text-white w-12 h-12 flex items-center justify-center font-bold text-xl mr-6 flex-shrink-0">4</div>
+        <div>
+          <h3 class="text-2xl font-bold mb-2">Join the Conversation</h3>
+          <p>Create an account to comment and engage with the community</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-gray-100">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-4xl font-black uppercase mb-8 text-center">Who Can <span class="text-red-600">Contribute</span>?</h2>
+      <p class="text-xl text-center mb-12">
+        Serious writers from all backgrounds and skill levels who value truth, reason, and principled discourse are welcome to contribute.
+      </p>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="text-center">
+          <i data-feather="book-open" class="w-10 h-10 mx-auto mb-4 text-red-600"></i>
+          <h3 class="font-bold mb-2">Philosophers</h3>
+          <p class="text-sm">Deep thinkers exploring timeless truths</p>
+        </div>
+        <div class="text-center">
+          <i data-feather="heart" class="w-10 h-10 mx-auto mb-4 text-red-600"></i>
+          <h3 class="font-bold mb-2">Educated Catholics and Orthodox</h3>
+          <p class="text-sm">Those with enough love of history and philosophy to understand their faith</p>
+        </div>
+        <div class="text-center">
+          <i data-feather="crosshair" class="w-10 h-10 mx-auto mb-4 text-red-600"></i>
+          <h3 class="font-bold mb-2">Shooting Enthusiasts</h3>
+          <p class="text-sm">Practical knowledge from the range</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 max-w-4xl mx-auto px-4" id="submit">
+    <h2 class="text-4xl font-black uppercase mb-8 text-center">Your Path to <span class="text-red-600">Publishing</span></h2>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="border-2 border-black p-6">
+        <div class="text-5xl font-bold mb-4 text-red-600">1</div>
+        <h3 class="text-xl font-bold mb-2">Read the Guidelines</h3>
+        <p class="mb-4">Understand our submission rules and tone expectations</p>
+        <a href="/guidelines.html" class="text-red-600 font-bold hover:underline">View Guidelines →</a>
+      </div>
+      <div class="border-2 border-black p-6">
+        <div class="text-5xl font-bold mb-4 text-red-600">2</div>
+        <h3 class="text-xl font-bold mb-2">Prepare Your Piece</h3>
+        <p class="mb-4">Structure your arguments and research thoroughly</p>
+        <a href="#contact" class="text-red-600 font-bold hover:underline">Writing Tips →</a>
+      </div>
+      <div class="border-2 border-black p-6">
+        <div class="text-5xl font-bold mb-4 text-red-600">3</div>
+        <h3 class="text-xl font-bold mb-2">Submit &amp; Publish</h3>
+        <p class="mb-4">Send us your work for review and publication</p>
+        <a href="/submit.html" class="text-red-600 font-bold hover:underline">Submit Now →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-gray-100" id="articles">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-4xl font-black uppercase mb-12 text-center">Featured <span class="text-red-600">Articles</span></h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {articles.map((article) => <ArticleCard article={article} variant="home" />)}
+      </div>
+      <p class="text-center mt-10 text-sm text-gray-500">
+        Browse by pillar:
+        <a href="/philosophy.html" class="text-red-600 font-bold hover:underline">Philosophy &amp; Reason</a>
+        ·
+        <a href="/catholic-truth.html" class="text-red-600 font-bold hover:underline">Catholic Truth</a>
+        ·
+        <a href="/guns-gear.html" class="text-red-600 font-bold hover:underline">Guns, Gear &amp; Shooting Sports</a>
+        ·
+        <a href="/hot-takes-culture.html" class="text-red-600 font-bold hover:underline">Hot Takes &amp; Culture</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="py-20 max-w-4xl mx-auto px-4">
+    <h2 class="text-4xl font-black uppercase mb-12 text-center">Common <span class="text-red-600">Questions</span></h2>
+    <div class="space-y-4">
+      <details class="border-b border-gray-300 pb-4">
+        <summary class="font-bold text-lg cursor-pointer">What topics are accepted?</summary>
+        <p class="mt-2">Pillar &amp; Pew publishes content on philosophy, Catholic apologetics, firearms, gear reviews, and cultural commentary that aligns with these principles.</p>
+      </details>
+      <details class="border-b border-gray-300 pb-4">
+        <summary class="font-bold text-lg cursor-pointer">What's the comment policy?</summary>
+        <p class="mt-2">Vigorous but charitable discussion is encouraged. Personal attacks will be removed.</p>
+      </details>
+      <details class="border-b border-gray-300 pb-4">
+        <summary class="font-bold text-lg cursor-pointer">How often is content published?</summary>
+        <p class="mt-2">New articles are published weekly, with occasional special editions.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="py-20 bg-red-600 text-white">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h2 class="text-4xl font-black uppercase mb-4">Join the Conversation</h2>
+      <p class="text-xl mb-8">Create an account to comment and engage with our articles</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/login.html" class="bg-black text-white px-8 py-3 font-bold uppercase tracking-wider hover:bg-gray-900 transition">Login</a>
+        <a href="/register.html" class="bg-white text-red-600 px-8 py-3 font-bold uppercase tracking-wider hover:bg-gray-100 transition">Create Account</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 max-w-4xl mx-auto px-4" id="contact">
+    <h2 class="text-4xl font-black uppercase mb-8 text-center">Get in <span class="text-red-600">Touch</span></h2>
+    <div class="text-center">
+      <p class="text-xl mb-6">Have questions or want to submit your work?</p>
+      <a href="mailto:hello@pillarandpew.com" class="inline-block bg-red-600 hover:bg-red-700 text-white px-8 py-3 rounded-none font-bold uppercase tracking-wider transition">
+        Email Us
+      </a>
+    </div>
+  </section>
+
+  <script slot="scripts" is:inline src="/scripts/welcome.js"></script>
+</BaseLayout>

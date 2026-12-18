@@ -1,0 +1,85 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Comments from '../components/Comments.astro';
+import SupportSlot from '../components/SupportSlot.astro';
+import { categories, type CategoryId } from '../data/categories';
+import { formatDate, type Article } from '../lib/articles';
+
+interface Props {
+  article: Article;
+}
+
+const { article } = Astro.props;
+const category = categories[article.data.category as CategoryId];
+const published = article.data.dateLabel || formatDate(article.data.date);
+---
+
+<BaseLayout
+  title={`${article.data.title} | Pillar & Pew`}
+  description={article.data.excerpt}
+  keywords={article.data.keywords}
+  ogType="article"
+>
+  <div class="fn-tooltip" id="fnTooltip"></div>
+  <main class="py-16 px-4 md:py-20 max-w-4xl mx-auto">
+    <div class="mb-4">
+      <a href={category.href} class="text-red-600 font-bold uppercase text-sm tracking-wider hover:underline">
+        &larr; {category.title}
+      </a>
+    </div>
+
+    <h1 class="text-4xl md:text-5xl font-black mb-4 tracking-tight text-gray-950 leading-tight">
+      {article.data.title}
+    </h1>
+
+    {article.data.subtitle && <p class="text-xl text-gray-600 mb-3">{article.data.subtitle}</p>}
+    {article.data.author && <p class="text-gray-500 text-sm mb-6">By {article.data.author}</p>}
+
+    <div class="flex items-center text-gray-500 text-sm mb-10 pb-8 border-b-2 border-gray-200 gap-4 flex-wrap">
+      <span class="text-red-600 font-bold uppercase text-xs tracking-wider">{category.imageLabel}</span>
+      <span>&bull;</span>
+      <span>Published {published}</span>
+      <span>&bull;</span>
+      <span>{article.data.readTime}</span>
+      {article.data.metaNote && (
+        <>
+          <span>&bull;</span>
+          <span>{article.data.metaNote}</span>
+        </>
+      )}
+    </div>
+
+    <div class="article-content">
+      <slot />
+    </div>
+
+    <SupportSlot paymentLink={article.data.paymentLink} />
+
+    <div class="mt-12 flex gap-4 flex-wrap">
+      <a
+        href={category.href}
+        class="inline-block bg-red-600 text-white px-8 py-3 font-bold uppercase tracking-wider hover:bg-red-700 transition"
+      >
+        &larr; {category.title}
+      </a>
+      <a
+        href="/index.html"
+        class="inline-block border-2 border-black text-black px-8 py-3 font-bold uppercase tracking-wider hover:bg-black hover:text-white transition"
+      >
+        Home
+      </a>
+    </div>
+  </main>
+
+  {article.data.commentsEnabled && <Comments articleId={article.id} />}
+
+  <script slot="scripts" is:inline src="/scripts/footnotes.js"></script>
+  {
+    article.data.commentsEnabled && (
+      <script is:inline slot="scripts" define:vars={{ articleId: article.id }}>
+        window.PILLAR_ARTICLE_ID = articleId;
+      </script>
+    )
+  }
+  {article.data.commentsEnabled && <script slot="scripts" is:inline src="/scripts/comments.js"></script>}
+</BaseLayout>

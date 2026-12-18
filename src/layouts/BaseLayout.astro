@@ -1,0 +1,51 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../config';
+import { canonicalPath } from '../lib/articles';
+
+interface Props {
+  title: string;
+  description?: string;
+  keywords?: string;
+  ogType?: 'website' | 'article';
+}
+
+const { title, description = site.description, keywords, ogType = 'website' } = Astro.props;
+const canonical = new URL(canonicalPath(Astro.url.pathname), site.url);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {keywords && <meta name="keywords" content={keywords} />}
+    <link rel="canonical" href={canonical.href} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonical.href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Montserrat:wght@900&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline src="https://cdn.jsdelivr.net/npm/feather-icons@4.29.0/dist/feather.min.js"
+    ></script>
+    <slot name="head" />
+  </head>
+  <body class="font-inter bg-white text-black">
+    <Header />
+    <slot />
+    <Footer />
+    <script is:inline src="/scripts/site.js"></script>
+    <slot name="scripts" />
+  </body>
+</html>
