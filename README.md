@@ -70,6 +70,7 @@ In the GitHub repo: **Settings → Secrets and variables → Actions → New rep
 | `HOSTINGER_FTP_REMOTE_DIR` | Optional. Defaults to `public_html` |
 | `HOSTINGER_FTP_PROTOCOL` | Optional. `ftps` (default) or `sftp` |
 | `HOSTINGER_FTP_PORT` | Optional. `21` for FTPS, or Hostinger’s SFTP port (often `65002`) |
+| `CONTACT_EMAIL` | Address that receives the contact and submission forms. The deploy job writes it into `dist/api/config.php` only. Do not commit it. |
 
 After the secrets are saved, a push to `main` builds `dist/` and mirrors it to that directory. The mirror does not delete other files already on the server. Confirm the remote directory is the site’s document root before the first upload.
 

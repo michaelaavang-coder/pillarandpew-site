@@ -45,12 +45,34 @@ jobs:
           HOSTINGER_FTP_PORT: ${{ secrets.HOSTINGER_FTP_PORT }}
           HOSTINGER_FTP_REMOTE_DIR: ${{ secrets.HOSTINGER_FTP_REMOTE_DIR }}
           HOSTINGER_FTP_PROTOCOL: ${{ secrets.HOSTINGER_FTP_PROTOCOL }}
+          CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
         run: |
           if [ -z "$HOSTINGER_FTP_HOST" ] || [ -z "$HOSTINGER_FTP_USERNAME" ] || [ -z "$HOSTINGER_FTP_PASSWORD" ]; then
             echo "Hostinger secrets are not configured. Skipping deploy."
             echo "Add HOSTINGER_FTP_HOST, HOSTINGER_FTP_USERNAME, and HOSTINGER_FTP_PASSWORD to enable it."
             exit 0
           fi
+          python3 << 'PY'
+          import os
+          import re
+          from pathlib import Path
+
+          email = os.environ.get("CONTACT_EMAIL", "").strip()
+          if not email:
+              print("WARNING: CONTACT_EMAIL is not set. dist/api/config.php was not written.")
+              print("The on-site forms will not send until that secret is added.")
+          elif re.search(r"[\s\x00]", email) or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
+              print("CONTACT_EMAIL is set but is not a usable address. Refusing to write config.php.")
+              raise SystemExit(1)
+          else:
+              escaped = email.replace("\\", "\\\\").replace("'", "\\'")
+              Path("dist/api").mkdir(parents=True, exist_ok=True)
+              Path("dist/api/config.php").write_text(
+                  "<?php\nreturn ['recipient' => '" + escaped + "'];\n",
+                  encoding="utf-8",
+              )
+              print("Wrote dist/api/config.php from CONTACT_EMAIL.")
+          PY
           sudo apt-get update
           sudo apt-get install -y lftp
           python3 << 'PY'

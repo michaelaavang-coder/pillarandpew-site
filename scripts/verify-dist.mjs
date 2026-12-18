@@ -22,6 +22,7 @@ const required = [
   'essentially-human.html',
   'rss.xml',
   'robots.txt',
+  'api/send-form.php',
   'articles/aquinas-natural-law-2026.html',
   'articles/limits-of-liberal-democracy.html',
   'articles/the-juridical-animal.html',
@@ -37,6 +38,7 @@ const forbidden = [
   phrase(['fire', 'arms-gear.html']),
   'article-demo-with-comments.html',
   'admin/config.yml',
+  'api/config.php',
 ];
 
 /** Contiguous phrases that must not appear in the built site. */
@@ -136,6 +138,11 @@ if (failures.length === 0) {
   expect(guidelines, '>Mysticism<', 'guidelines');
   expect(guidelines, '>Tradition<', 'guidelines');
   expect(submit, 'Philosophy, art, mysticism, or tradition', 'submit');
+  expect(submit, 'id="submissionForm"', 'submit form');
+  expect(submit, '/api/send-form.php', 'submit form');
+  expect(read('contact.html'), 'id="contactForm"', 'contact form');
+  expect(read('contact.html'), '/api/send-form.php', 'contact form');
+  expect(read('api/send-form.php'), 'noreply@pillarandpew.com', 'mail handler');
   reject(index, 'Catholic Truth', 'index');
   reject(index, 'Philosophy &amp; Reason', 'index');
   reject(philosophy, 'article-demo-with-comments.html', 'philosophy');
@@ -187,6 +194,7 @@ if (failures.length === 0) {
     const html = fs.readFileSync(file, 'utf8');
     const rel = path.relative(dist, file);
     if (html.includes('yourdomain.com')) failures.push(`${rel} contains yourdomain.com`);
+    if (html.includes('hello@pillarandpew.com')) failures.push(`${rel} still exposes the public mailbox`);
     const lowered = html.toLowerCase();
     for (const needle of banned) {
       if (lowered.includes(needle)) failures.push(`${rel} contains removed phrase "${needle}"`);

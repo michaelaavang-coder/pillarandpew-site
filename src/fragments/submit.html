@@ -47,8 +47,8 @@
             <div class="flex items-start gap-4">
                 <div class="step-number">3</div>
                 <div>
-                    <p class="font-bold mb-1">Click the button below</p>
-                    <p class="text-gray-500 text-sm">Your email client opens pre-addressed. Attach your draft and introduce yourself briefly, then send.</p>
+                    <p class="font-bold mb-1">Use the form below</p>
+                    <p class="text-gray-500 text-sm">Paste a draft, attach a manuscript, or add a Google Doc link, and tell us who you are.</p>
                 </div>
             </div>
             <div class="flex items-start gap-4">
@@ -59,13 +59,102 @@
                 </div>
             </div>
         </div>
-        <!-- The Button -->
-        <a href="mailto:hello@pillarandpew.com?subject=Article%20Submission%3A%20%5BYour%20Title%20Here%5D" class="submit-btn">
-            <i data-feather="mail" class="w-5 h-5"></i>
-            Email Us Your Piece
-        </a>
-        <p class="text-xs text-gray-400 mt-6">
-            Opens your email client · hello@pillarandpew.com
-        </p>
+        <form id="submissionForm" class="pillar-form text-left bg-white border-2 border-black p-8" novalidate>
+            <div id="submissionNotice" class="form-notice" role="status"></div>
+            <input type="hidden" name="form_type" value="submission">
+            <div class="form-hp" aria-hidden="true">
+                <label for="company_website">Company website</label>
+                <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="mb-6">
+                <label for="submitName" class="block font-bold mb-2 uppercase text-sm">Name <span class="text-red-600">*</span></label>
+                <input class="form-input" type="text" id="submitName" name="name" required maxlength="120" autocomplete="name">
+            </div>
+            <div class="mb-6">
+                <label for="submitEmail" class="block font-bold mb-2 uppercase text-sm">Email <span class="text-red-600">*</span></label>
+                <input class="form-input" type="email" id="submitEmail" name="email" required maxlength="200" autocomplete="email">
+            </div>
+            <div class="mb-6">
+                <label for="submitPillar" class="block font-bold mb-2 uppercase text-sm">Pillar <span class="text-red-600">*</span></label>
+                <select class="form-input" id="submitPillar" name="pillar" required>
+                    <option value="">Choose a pillar</option>
+                    <option>Philosophy</option>
+                    <option>Art</option>
+                    <option>Mysticism</option>
+                    <option>Tradition</option>
+                </select>
+            </div>
+            <div class="mb-6">
+                <label for="submitTitle" class="block font-bold mb-2 uppercase text-sm">Article Title <span class="text-red-600">*</span></label>
+                <input class="form-input" type="text" id="submitTitle" name="title" required maxlength="200">
+            </div>
+            <div class="mb-6">
+                <label for="submitLink" class="block font-bold mb-2 uppercase text-sm">Draft Link</label>
+                <input class="form-input" type="url" id="submitLink" name="draft_link" maxlength="500" placeholder="https://docs.google.com/…">
+                <p class="text-xs text-gray-500 mt-2">A Google Doc or other web address. Optional if you attach or paste the draft.</p>
+            </div>
+            <div class="mb-6">
+                <label for="submitFile" class="block font-bold mb-2 uppercase text-sm">Attach Manuscript</label>
+                <input class="form-input" type="file" id="submitFile" name="manuscript" accept=".docx,.doc,.pdf,.txt,.md,application/pdf,text/plain">
+                <p class="text-xs text-gray-500 mt-2">.docx, .doc, .pdf, .txt, or .md, up to 5 MB.</p>
+            </div>
+            <div class="mb-6">
+                <label for="submitDraft" class="block font-bold mb-2 uppercase text-sm">Paste a Draft</label>
+                <textarea class="form-input" id="submitDraft" name="draft_text" rows="8" maxlength="200000" placeholder="Optional if you attached a file or added a link."></textarea>
+            </div>
+            <div class="mb-6">
+                <label for="submitBio" class="block font-bold mb-2 uppercase text-sm">Brief Author Bio</label>
+                <textarea class="form-input" id="submitBio" name="bio" rows="4" maxlength="4000" placeholder="A few sentences about you."></textarea>
+            </div>
+            <button type="submit" id="submissionSubmit" class="submit-btn w-full justify-center">
+                <i data-feather="send" class="w-5 h-5"></i>
+                Send Your Piece
+            </button>
+        </form>
     </div>
 </section>
+<script>
+    document.getElementById('submissionForm').addEventListener('submit', async function (event) {
+        event.preventDefault();
+        var form = event.currentTarget;
+        var notice = document.getElementById('submissionNotice');
+        var button = document.getElementById('submissionSubmit');
+        var link = document.getElementById('submitLink').value.trim();
+        var draft = document.getElementById('submitDraft').value.trim();
+        var file = document.getElementById('submitFile').files[0];
+        notice.className = 'form-notice';
+        notice.textContent = '';
+        if (!link && !draft && !file) {
+            notice.className = 'form-notice is-error';
+            notice.textContent = 'Add a draft link, paste the draft, or attach a manuscript.';
+            return;
+        }
+        if (file && file.size > 5 * 1024 * 1024) {
+            notice.className = 'form-notice is-error';
+            notice.textContent = 'Attachments must be 5 MB or smaller.';
+            return;
+        }
+        var label = button.innerHTML;
+        button.disabled = true;
+        button.textContent = 'Sending…';
+        try {
+            var response = await fetch('/api/send-form.php', { method: 'POST', body: new FormData(form) });
+            var payload = await response.json().catch(function () { return null; });
+            if (response.ok && payload && payload.ok) {
+                notice.className = 'form-notice is-success';
+                notice.textContent = payload.message || 'Thank you. Your submission has been sent.';
+                form.reset();
+            } else {
+                notice.className = 'form-notice is-error';
+                notice.textContent = (payload && payload.error) || 'Your submission could not be sent. Please try again.';
+            }
+        } catch (error) {
+            notice.className = 'form-notice is-error';
+            notice.textContent = 'Your submission could not be sent. Please try again.';
+        } finally {
+            button.disabled = false;
+            button.innerHTML = label;
+            if (window.feather) feather.replace();
+        }
+    });
+</script>

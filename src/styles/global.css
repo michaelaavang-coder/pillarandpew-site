@@ -696,6 +696,40 @@ img {
   flex-shrink: 0;
 }
 
+.form-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form-notice {
+  display: none;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  font-weight: bold;
+}
+
+.form-notice.is-success {
+  display: block;
+  background: #ecfdf5;
+  border-left: 4px solid #059669;
+  color: #065f46;
+}
+
+.form-notice.is-error {
+  display: block;
+  background: #fef2f2;
+  border-left: 4px solid #c8102e;
+  color: #991b1b;
+}
+
+.pillar-form button[disabled] {
+  opacity: 0.6;
+  cursor: wait;
+}
+
 /* Login, registration, and comments — IDs and class names match the Google Apps Script pages */
 .form-input {
   width: 100%;

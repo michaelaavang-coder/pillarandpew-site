@@ -95,7 +95,7 @@ const AUTH_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzRfYFwqhYOa55t
 
                 } catch (error) {
                     console.error('Error:', error);
-                    alert('Error creating account. Please try again or contact hello@pillarandpew.com');
+                    alert('Error creating account. Please try again, or use the contact form.');
                 } finally {
                     submitBtn.disabled = false;
                     submitBtn.classList.remove('btn-disabled');
