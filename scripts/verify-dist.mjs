@@ -10,7 +10,7 @@ function phrase(parts) {
 const required = [
   'index.html',
   'philosophy.html',
-  'art.html',
+  'culture.html',
   'mysticism.html',
   'tradition.html',
   'catholic-truth.html',
@@ -39,6 +39,7 @@ const forbidden = [
   'article-demo-with-comments.html',
   'admin/config.yml',
   'api/config.php',
+  'art.html',
 ];
 
 /** Contiguous phrases that must not appear in the built site. */
@@ -91,7 +92,7 @@ if (sitemap.length === 0) failures.push('missing sitemap xml');
 if (failures.length === 0) {
   const index = read('index.html');
   const philosophy = read('philosophy.html');
-  const art = read('art.html');
+  const culture = read('culture.html');
   const mysticism = read('mysticism.html');
   const tradition = read('tradition.html');
   const catholic = read('catholic-truth.html');
@@ -113,31 +114,33 @@ if (failures.length === 0) {
     if (haystack.includes(needle)) failures.push(`${label} still contains ${needle}`);
   };
 
-  expect(index, 'Philosophy, Art, Mysticism, and Tradition', 'index hero');
-  expect(index, 'Philosophy, Art, Mysticism &amp; Tradition', 'index title');
+  expect(index, 'Philosophy, Culture, Mysticism, and Tradition', 'index hero');
+  expect(index, 'Philosophy, Culture, Mysticism &amp; Tradition', 'index title');
   expect(index, 'articles/theologians-of-the-future.html', 'index');
   expect(index, '/essentially-human.html', 'index');
   expect(index, '/philosophy.html', 'index pillars');
-  expect(index, '/art.html', 'index pillars');
+  expect(index, '/culture.html', 'index pillars');
   expect(index, '/mysticism.html', 'index pillars');
   expect(index, '/tradition.html', 'index pillars');
   expect(index, '/index.html#about', 'index header');
   expect(index, '/index.html#articles', 'index header');
   expect(philosophy, 'articles/aquinas-natural-law-2026.html', 'philosophy');
-  expect(philosophy, 'articles/limits-of-liberal-democracy.html', 'philosophy');
+  reject(philosophy, 'articles/limits-of-liberal-democracy.html', 'philosophy');
   expect(philosophy, 'articles/the-juridical-animal.html', 'philosophy');
   expect(philosophy, '/essentially-human.html', 'philosophy');
   reject(philosophy, 'articles/theologians-of-the-future.html', 'philosophy');
+  expect(culture, 'articles/limits-of-liberal-democracy.html', 'culture');
   expect(tradition, 'articles/theologians-of-the-future.html', 'tradition');
-  expect(art, 'Essays coming soon', 'art');
   expect(mysticism, 'Essays coming soon', 'mysticism');
   expect(catholic, 'url=/tradition.html', 'catholic redirect');
   expect(catholic, 'href="/tradition.html"', 'catholic redirect link');
   expect(guidelines, '>Philosophy<', 'guidelines');
-  expect(guidelines, '>Art<', 'guidelines');
+  expect(guidelines, '>Culture<', 'guidelines');
   expect(guidelines, '>Mysticism<', 'guidelines');
   expect(guidelines, '>Tradition<', 'guidelines');
-  expect(submit, 'Philosophy, art, mysticism, or tradition', 'submit');
+  expect(submit, 'Philosophy, culture, mysticism, or tradition', 'submit');
+  expect(submit, '>Culture<', 'submit pillar');
+  reject(index, '/art.html', 'index');
   expect(submit, 'id="submissionForm"', 'submit form');
   expect(submit, '/api/send-form.php', 'submit form');
   expect(read('contact.html'), 'id="contactForm"', 'contact form');

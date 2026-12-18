@@ -1,4 +1,4 @@
-export type CategoryId = 'philosophy' | 'art' | 'mysticism' | 'tradition';
+export type CategoryId = 'philosophy' | 'culture' | 'mysticism' | 'tradition';
 
 export interface Category {
   id: CategoryId;
@@ -42,26 +42,26 @@ export const categories: Record<CategoryId, Category> = {
     ctaTitle: 'Have Something to Say?',
     ctaText: 'Rigorous thinking presented accessibly. That is what we publish.',
   },
-  art: {
-    id: 'art',
-    title: 'Art',
-    imageLabel: 'Art',
-    badge: 'Art',
-    href: '/art.html',
-    pageTitle: 'Art | Pillar & Pew',
+  culture: {
+    id: 'culture',
+    title: 'Culture',
+    imageLabel: 'Culture',
+    badge: 'Culture',
+    href: '/culture.html',
+    pageTitle: 'Culture | Pillar & Pew',
     metaDescription:
-      'Essays on making, beauty, and the Catholic imagination at Pillar & Pew.',
+      'Essays on governance, justice, the common good, and what enduring works reveal about human life.',
     heroText:
-      'The making of beautiful things, and what beauty discloses. Form, craft, and the Catholic imagination.',
-    blurb: 'Beauty, making, and what the Catholic imagination sees.',
-    emptyText: 'Essays on form, craft, image, and the Catholic imagination are on the way.',
-    icon: 'feather',
-    heroBackground: 'linear-gradient(135deg, #0a0a0a 0%, #1a1208 50%, #2d0d1a 100%)',
-    titleLine1: 'Art',
+      'Governance, justice, and the common good, together with the literature and arts that still show us what human beings are.',
+    blurb: 'The common good, great letters, and what enduring works reveal.',
+    emptyText: 'Essays on political order, literature, and the arts will be published here.',
+    icon: 'globe',
+    heroBackground: 'linear-gradient(135deg, #0a0a0a 0%, #12100a 50%, #1a1208 100%)',
+    titleLine1: 'Culture',
     titleAccent: '',
     titleRest: '',
-    ctaTitle: 'Write About Making',
-    ctaText: 'If you can say what a work is doing, and why it matters, we want to read it.',
+    ctaTitle: 'Write on the Common Good',
+    ctaText: 'Governance, justice, literature, and the arts. If the piece has a real argument, send it.',
   },
   mysticism: {
     id: 'mysticism',
@@ -107,4 +107,4 @@ export const categories: Record<CategoryId, Category> = {
   },
 };
 
-export const categoryOrder: CategoryId[] = ['philosophy', 'art', 'mysticism', 'tradition'];
+export const categoryOrder: CategoryId[] = ['philosophy', 'culture', 'mysticism', 'tradition'];

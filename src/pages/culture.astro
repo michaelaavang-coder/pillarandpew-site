@@ -4,8 +4,8 @@ import CategoryPage from '../components/CategoryPage.astro';
 import { categories } from '../data/categories';
 import { getArticles } from '../lib/articles';
 
-const category = categories.art;
-const articles = (await getArticles()).filter((article) => article.data.category === 'art');
+const category = categories.culture;
+const articles = (await getArticles()).filter((article) => article.data.category === 'culture');
 ---
 
 <BaseLayout title={category.pageTitle} description={category.metaDescription}>

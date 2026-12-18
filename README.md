@@ -30,7 +30,7 @@ A claim that needs a note.[^1]
 [^1]: The citation.
 ```
 
-`category` is `philosophy`, `art`, `mysticism`, or `tradition`. That choice places the essay on the matching pillar page. `featured: true` also puts it on the homepage. `commentsEnabled: true` turns on the existing Google Apps Script comment form. `icon` is a [Feather](https://feathericons.com/) name.
+`category` is `philosophy`, `culture`, `mysticism`, or `tradition`. That choice places the essay on the matching pillar page. `featured: true` also puts it on the homepage. `commentsEnabled: true` turns on the existing Google Apps Script comment form. `icon` is a [Feather](https://feathericons.com/) name.
 
 Set `draft: true` to keep an essay out of the build. Optional `paymentLink` is a Stripe Payment Link (`https://buy.stripe.com/…`) for that essay only. A site-wide link can live in `stripePaymentLink` inside `src/config.ts`; leave it empty until checkout is ready.
 

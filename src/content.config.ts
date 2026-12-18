@@ -9,7 +9,7 @@ const articles = defineCollection({
     /** Shown on the essay and in cards. Falls back to a formatted `date`. */
     dateLabel: z.string().optional(),
     cardDate: z.string().optional(),
-    category: z.enum(['philosophy', 'art', 'mysticism', 'tradition']),
+    category: z.enum(['philosophy', 'culture', 'mysticism', 'tradition']),
     excerpt: z.string(),
     readTime: z.string(),
     featured: z.boolean().default(false),

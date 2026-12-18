@@ -20,7 +20,7 @@ const ALLOWED_EXTENSIONS = [
     'txt' => 'text/plain',
     'md' => 'text/markdown',
 ];
-const PILLARS = ['Philosophy', 'Art', 'Mysticism', 'Tradition'];
+const PILLARS = ['Philosophy', 'Culture', 'Mysticism', 'Tradition'];
 
 function respond(int $status, array $body): void
 {
