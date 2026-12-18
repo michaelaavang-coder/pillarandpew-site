@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-labelledby="theo-title">
+  <title id="theo-title">An armillary sphere and star chart above a manuscript</title>
+  <defs>
+    <radialGradient id="theo-a" cx="62%" cy="32%" r="70%">
+      <stop offset="0%" stop-color="#3A2C66"/>
+      <stop offset="58%" stop-color="#1A1522"/>
+      <stop offset="100%" stop-color="#121014"/>
+    </radialGradient>
+    <radialGradient id="theo-b" cx="18%" cy="28%" r="55%">
+      <stop offset="0%" stop-color="#24385C" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#24385C" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="theo-c" cx="40%" cy="78%" r="48%">
+      <stop offset="0%" stop-color="#C5A059" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#C5A059" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="theo-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F0D9A0"/>
+      <stop offset="45%" stop-color="#C5A059"/>
+      <stop offset="100%" stop-color="#8C6E3A"/>
+    </linearGradient>
+    <radialGradient id="theo-vig" cx="50%" cy="50%" r="72%">
+      <stop offset="62%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#07060A" stop-opacity="0.55"/>
+    </radialGradient>
+  </defs>
+  <rect vector-effect="non-scaling-stroke" width="1200" height="800" fill="#121014"/>
+  <rect vector-effect="non-scaling-stroke" width="1200" height="800" fill="url(#theo-a)"/>
+  <rect vector-effect="non-scaling-stroke" width="1200" height="800" fill="url(#theo-b)"/>
+  <rect vector-effect="non-scaling-stroke" width="1200" height="800" fill="url(#theo-c)"/>
+  <circle vector-effect="non-scaling-stroke" cx="70.9" cy="661.9" r="1.15" fill="#F4E6C4" opacity="0.41"/><circle vector-effect="non-scaling-stroke" cx="856.9" cy="267.5" r="1.15" fill="#F4E6C4" opacity="0.66"/><circle vector-effect="non-scaling-stroke" cx="425.9" cy="539.7" r="1.7" fill="#F4E6C4" opacity="0.84"/><circle vector-effect="non-scaling-stroke" cx="113.6" cy="656.4" r="1.15" fill="#F4E6C4" opacity="0.48"/><circle vector-effect="non-scaling-stroke" cx="656.4" cy="166.7" r="1.15" fill="#F4E6C4" opacity="0.37"/><circle vector-effect="non-scaling-stroke" cx="723.9" cy="430.9" r="1.15" fill="#F4E6C4" opacity="0.28"/><circle vector-effect="non-scaling-stroke" cx="318.6" cy="663.7" r="1.15" fill="#F4E6C4" opacity="0.51"/><circle vector-effect="non-scaling-stroke" cx="257.9" cy="105.1" r="0.7" fill="#F4E6C4" opacity="0.89"/><circle vector-effect="non-scaling-stroke" cx="370.3" cy="699.1" r="1.15" fill="#F4E6C4" opacity="0.36"/><circle vector-effect="non-scaling-stroke" cx="728.9" cy="193.7" r="1.15" fill="#F4E6C4" opacity="0.79"/><circle vector-effect="non-scaling-stroke" cx="403.4" cy="482.0" r="1.7" fill="#F4E6C4" opacity="0.82"/><circle vector-effect="non-scaling-stroke" cx="138.3" cy="469.8" r="1.15" fill="#F4E6C4" opacity="0.55"/><circle vector-effect="non-scaling-stroke" cx="854.9" cy="647.5" r="0.7" fill="#F4E6C4" opacity="0.49"/><circle vector-effect="non-scaling-stroke" cx="123.8" cy="393.2" r="0.7" fill="#F4E6C4" opacity="0.44"/><circle vector-effect="non-scaling-stroke" cx="173.2" cy="280.2" r="0.7" fill="#F4E6C4" opacity="0.47"/><circle vector-effect="non-scaling-stroke" cx="347.1" cy="660.2" r="0.7" fill="#F4E6C4" opacity="0.69"/><circle vector-effect="non-scaling-stroke" cx="124.2" cy="63.8" r="0.7" fill="#F4E6C4" opacity="0.77"/><circle vector-effect="non-scaling-stroke" cx="913.2" cy="120.6" r="0.7" fill="#F4E6C4" opacity="0.88"/><circle vector-effect="non-scaling-stroke" cx="1065.1" cy="334.2" r="1.15" fill="#F4E6C4" opacity="0.69"/><circle vector-effect="non-scaling-stroke" cx="1129.9" cy="613.0" r="1.15" fill="#F4E6C4" opacity="0.34"/><circle vector-effect="non-scaling-stroke" cx="528.8" cy="716.5" r="1.15" fill="#F4E6C4" opacity="0.56"/><circle vector-effect="non-scaling-stroke" cx="230.1" cy="306.7" r="1.15" fill="#F4E6C4" opacity="0.74"/><circle vector-effect="non-scaling-stroke" cx="486.4" cy="276.3" r="1.7" fill="#F4E6C4" opacity="0.63"/><circle vector-effect="non-scaling-stroke" cx="778.1" cy="510.4" r="0.7" fill="#F4E6C4" opacity="0.31"/><circle vector-effect="non-scaling-stroke" cx="113.4" cy="588.8" r="0.7" fill="#F4E6C4" opacity="0.30"/><circle vector-effect="non-scaling-stroke" cx="429.3" cy="626.9" r="0.7" fill="#F4E6C4" opacity="0.89"/><circle vector-effect="non-scaling-stroke" cx="186.5" cy="357.7" r="1.7" fill="#F4E6C4" opacity="0.42"/><circle vector-effect="non-scaling-stroke" cx="793.6" cy="751.3" r="1.7" fill="#F4E6C4" opacity="0.65"/><circle vector-effect="non-scaling-stroke" cx="931.7" cy="378.9" r="0.7" fill="#F4E6C4" opacity="0.62"/><circle vector-effect="non-scaling-stroke" cx="793.2" cy="732.1" r="1.15" fill="#F4E6C4" opacity="0.35"/><circle vector-effect="non-scaling-stroke" cx="272.1" cy="58.5" r="0.7" fill="#F4E6C4" opacity="0.41"/><circle vector-effect="non-scaling-stroke" cx="531.6" cy="474.7" r="1.15" fill="#F4E6C4" opacity="0.33"/><circle vector-effect="non-scaling-stroke" cx="183.9" cy="269.3" r="0.7" fill="#F4E6C4" opacity="0.74"/><circle vector-effect="non-scaling-stroke" cx="76.5" cy="642.5" r="1.7" fill="#F4E6C4" opacity="0.88"/><circle vector-effect="non-scaling-stroke" cx="288.8" cy="680.2" r="0.7" fill="#F4E6C4" opacity="0.32"/><circle vector-effect="non-scaling-stroke" cx="457.3" cy="633.5" r="0.7" fill="#F4E6C4" opacity="0.48"/><circle vector-effect="non-scaling-stroke" cx="102.0" cy="244.0" r="0.7" fill="#F4E6C4" opacity="0.59"/><circle vector-effect="non-scaling-stroke" cx="546.7" cy="397.3" r="0.7" fill="#F4E6C4" opacity="0.45"/><circle vector-effect="non-scaling-stroke" cx="744.2" cy="272.6" r="1.15" fill="#F4E6C4" opacity="0.44"/><circle vector-effect="non-scaling-stroke" cx="363.8" cy="221.9" r="1.15" fill="#F4E6C4" opacity="0.52"/><circle vector-effect="non-scaling-stroke" cx="504.9" cy="208.3" r="0.7" fill="#F4E6C4" opacity="0.68"/><circle vector-effect="non-scaling-stroke" cx="272.3" cy="655.5" r="0.7" fill="#F4E6C4" opacity="0.81"/><circle vector-effect="non-scaling-stroke" cx="275.1" cy="538.8" r="0.7" fill="#F4E6C4" opacity="0.71"/><circle vector-effect="non-scaling-stroke" cx="902.3" cy="161.7" r="1.15" fill="#F4E6C4" opacity="0.57"/><circle vector-effect="non-scaling-stroke" cx="310.4" cy="664.7" r="1.15" fill="#F4E6C4" opacity="0.78"/><circle vector-effect="non-scaling-stroke" cx="236.9" cy="127.5" r="0.7" fill="#F4E6C4" opacity="0.51"/><circle vector-effect="non-scaling-stroke" cx="723.7" cy="220.4" r="0.7" fill="#F4E6C4" opacity="0.62"/><circle vector-effect="non-scaling-stroke" cx="684.4" cy="648.2" r="0.7" fill="#F4E6C4" opacity="0.73"/><circle vector-effect="non-scaling-stroke" cx="1012.6" cy="614.5" r="0.7" fill="#F4E6C4" opacity="0.70"/><circle vector-effect="non-scaling-stroke" cx="235.9" cy="479.2" r="1.15" fill="#F4E6C4" opacity="0.37"/><circle vector-effect="non-scaling-stroke" cx="348.6" cy="689.2" r="1.7" fill="#F4E6C4" opacity="0.50"/><circle vector-effect="non-scaling-stroke" cx="329.9" cy="506.3" r="0.7" fill="#F4E6C4" opacity="0.52"/><circle vector-effect="non-scaling-stroke" cx="270.2" cy="88.3" r="0.7" fill="#F4E6C4" opacity="0.84"/><circle vector-effect="non-scaling-stroke" cx="276.3" cy="411.1" r="1.15" fill="#F4E6C4" opacity="0.70"/>
+  <g fill="none" stroke="url(#theo-gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    
+      <ellipse vector-effect="non-scaling-stroke" cx="600" cy="340" rx="230" ry="90"/>
+      <ellipse vector-effect="non-scaling-stroke" cx="600" cy="340" rx="90" ry="210" transform="rotate(-18 600 340)"/>
+      <ellipse vector-effect="non-scaling-stroke" cx="600" cy="340" rx="170" ry="200"/>
+      <circle vector-effect="non-scaling-stroke" cx="600" cy="340" r="18"/>
+      <path vector-effect="non-scaling-stroke" d="M600 150 v40 M600 500 v36 M390 340 h-36 M810 340 h36"/>
+      <path vector-effect="non-scaling-stroke" d="M250 250 l40 16 20 36"/>
+      <circle vector-effect="non-scaling-stroke" cx="250" cy="250" r="2.4" fill="#F0D9A0" stroke="none"/>
+      <circle vector-effect="non-scaling-stroke" cx="290" cy="266" r="2.4" fill="#F0D9A0" stroke="none"/>
+      <circle vector-effect="non-scaling-stroke" cx="310" cy="302" r="2.4" fill="#F0D9A0" stroke="none"/>
+      <path vector-effect="non-scaling-stroke" d="M860 200 l-30 24 -40 -8 -10 30"/>
+      <circle vector-effect="non-scaling-stroke" cx="860" cy="200" r="2.4" fill="#F0D9A0" stroke="none"/>
+      <circle vector-effect="non-scaling-stroke" cx="830" cy="224" r="2.4" fill="#F0D9A0" stroke="none"/>
+      <circle vector-effect="non-scaling-stroke" cx="790" cy="216" r="2.4" fill="#F0D9A0" stroke="none"/>
+      <circle vector-effect="non-scaling-stroke" cx="780" cy="246" r="2.4" fill="#F0D9A0" stroke="none"/>
+      <path vector-effect="non-scaling-stroke" d="M340 600 H860"/>
+      <path vector-effect="non-scaling-stroke" d="M370 630 H820 M390 658 H760 M420 686 H700"/>
+    
+  </g>
+  <rect vector-effect="non-scaling-stroke" x="28" y="28" width="1144" height="744" fill="none" stroke="#C5A059" stroke-opacity="0.35"/>
+  <rect vector-effect="non-scaling-stroke" x="40" y="40" width="1120" height="720" fill="none" stroke="#C5A059" stroke-opacity="0.18"/>
+  <g fill="#C5A059">
+    <path vector-effect="non-scaling-stroke" d="M52 70 V52 H70" fill="none" stroke="#C5A059" stroke-width="1.4"/>
+    <path vector-effect="non-scaling-stroke" d="M1148 70 V52 H1130" fill="none" stroke="#C5A059" stroke-width="1.4"/>
+    <path vector-effect="non-scaling-stroke" d="M52 730 V748 H70" fill="none" stroke="#C5A059" stroke-width="1.4"/>
+    <path vector-effect="non-scaling-stroke" d="M1148 730 V748 H1130" fill="none" stroke="#C5A059" stroke-width="1.4"/>
+  </g>
+  <rect vector-effect="non-scaling-stroke" width="1200" height="800" fill="url(#theo-vig)"/>
+</svg>

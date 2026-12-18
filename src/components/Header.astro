@@ -1,32 +1,43 @@
 ---
 import { categories, categoryOrder } from '../data/categories';
 
-/** About and Articles point at the homepage anchors so they work from every page. */
 const links = [
-  { href: '/index.html', label: 'Home' },
   ...categoryOrder.map((id) => ({ href: categories[id].href, label: categories[id].title })),
-  { href: '/index.html#about', label: 'About' },
-  { href: '/index.html#articles', label: 'Articles' },
   { href: '/submit.html', label: 'Submit' },
   { href: '/contact.html', label: 'Contact' },
 ];
+
+const bare = (path: string) => path.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const current = bare(Astro.url.pathname);
 ---
 
 <nav class="nav-wrapper">
   <div class="nav-container">
-    <a href="/index.html" class="logo">PILLAR<span class="amp">&</span>PEW</a>
+    <a href="/index.html" class="logo">Pillar <span class="amp">&amp;</span> Pew</a>
     <div class="nav-links">
-      {links.map((link) => <a href={link.href}>{link.label}</a>)}
+      {
+        links.map((link) => (
+          <a href={link.href} aria-current={bare(link.href) === current ? 'page' : undefined}>
+            {link.label}
+          </a>
+        ))
+      }
       <span class="user-welcome" id="userWelcome" hidden></span>
       <a href="#" id="logoutBtn" class="logout-link" hidden>Logout</a>
       <a href="/login.html" class="login-link" id="loginLink">Login</a>
     </div>
-    <button class="mobile-menu-button" id="mobile-menu-btn" aria-label="Toggle mobile menu" type="button">
+    <button class="mobile-menu-button" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" type="button">
       <i data-feather="menu"></i>
     </button>
   </div>
   <div class="mobile-menu hidden" id="mobile-menu">
-    {links.map((link) => <a href={link.href}>{link.label}</a>)}
+    {
+      links.map((link) => (
+        <a href={link.href} aria-current={bare(link.href) === current ? 'page' : undefined}>
+          {link.label}
+        </a>
+      ))
+    }
     <span class="mobile-user-welcome" id="mobileUserWelcome" hidden></span>
     <a href="#" id="mobileLogoutBtn" class="logout-link" hidden>Logout</a>
     <a href="/login.html" class="login-link" id="mobileLoginLink">Login</a>
