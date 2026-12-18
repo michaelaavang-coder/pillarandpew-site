@@ -7,7 +7,7 @@ category: "philosophy"
 excerpt: "How classical philosophy applies to modern ethical challenges"
 readTime: "8 min read"
 featured: true
-commentsEnabled: false
+commentsEnabled: true
 icon: "book-open"
 badge: "Philosophy"
 keywords: "Aquinas, natural law, philosophy, Catholic, immigration, citizenship, borders"

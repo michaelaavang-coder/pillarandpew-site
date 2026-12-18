@@ -1,11 +1,4 @@
-export type CategoryId = 'philosophy' | 'catholic-truth' | 'guns-gear' | 'hot-takes';
-
-export interface PlaceholderCard {
-  icon: string;
-  title: string;
-  text: string;
-  linkLabel: string;
-}
+export type CategoryId = 'philosophy' | 'culture' | 'mysticism' | 'tradition';
 
 export interface Category {
   id: CategoryId;
@@ -16,6 +9,8 @@ export interface Category {
   pageTitle: string;
   metaDescription: string;
   heroText: string;
+  blurb: string;
+  emptyText: string;
   icon: string;
   heroBackground: string;
   titleLine1: string;
@@ -23,145 +18,93 @@ export interface Category {
   titleRest: string;
   ctaTitle: string;
   ctaText: string;
-  placeholders: PlaceholderCard[];
 }
 
 export const categories: Record<CategoryId, Category> = {
   philosophy: {
     id: 'philosophy',
-    title: 'Philosophy & Reason',
-    imageLabel: 'Philosophy & Reason',
+    title: 'Philosophy',
+    imageLabel: 'Philosophy',
     badge: 'Philosophy',
     href: '/philosophy.html',
-    pageTitle: 'Philosophy & Reason | Pillar & Pew',
+    pageTitle: 'Philosophy | Pillar & Pew',
     metaDescription:
-      'Deep dives into classical thought and modern applications of philosophy at Pillar & Pew.',
+      'Essays on being, knowledge, and the good, read with the classical tradition at Pillar & Pew.',
     heroText:
-      'Deep dives into classical thought, natural law, metaphysics, and their applications to the modern world.',
+      'Questions of being, knowledge, and the good, read with Aristotle, Augustine, and Aquinas and brought to bear on the present.',
+    blurb: 'Reason in the service of truth: being, the good, and how to live.',
+    emptyText: 'Essays on metaphysics, ethics, and natural law will be published here.',
     icon: 'book-open',
     heroBackground: 'linear-gradient(135deg, #000 0%, #1a0a0a 50%, #2d0d1a 100%)',
     titleLine1: 'Philosophy',
-    titleAccent: '&',
-    titleRest: ' Reason',
-    ctaTitle: 'Have Something to Say?',
-    ctaText: "Rigorous thinking presented accessibly. That's what we publish.",
-    placeholders: [],
-  },
-  'catholic-truth': {
-    id: 'catholic-truth',
-    title: 'Catholic Truth',
-    imageLabel: 'Catholic Truth',
-    badge: 'Catholic Truth',
-    href: '/catholic-truth.html',
-    pageTitle: 'Catholic Truth | Pillar & Pew',
-    metaDescription:
-      'Unapologetic defense of the Faith. Catholic apologetics, theology, and spiritual writing at Pillar & Pew.',
-    heroText:
-      'Unapologetic defense of the Faith. Apologetics, theology, and principled engagement with modern heresies.',
-    icon: 'heart',
-    heroBackground: 'linear-gradient(135deg, #0a0a1a 0%, #0d0a2d 50%, #1a0a0a 100%)',
-    titleLine1: 'Catholic',
-    titleAccent: 'Truth',
+    titleAccent: '',
     titleRest: '',
-    ctaTitle: 'Defend the Faith',
-    ctaText:
-      'Catholic and Orthodox voices who know their theology — and can write. Submit your work.',
-    placeholders: [
-      {
-        icon: 'plus-circle',
-        title: 'First Article Coming Soon',
-        text: 'Submit your theological work',
-        linkLabel: 'View Guidelines →',
-      },
-      {
-        icon: 'edit-3',
-        title: 'Write for Us',
-        text: 'Apologetics, Church history, spiritual writing',
-        linkLabel: 'Submit →',
-      },
-      {
-        icon: 'feather',
-        title: 'Orthodoxy Without Dryness',
-        text: "That's what we publish here",
-        linkLabel: 'Learn More →',
-      },
-    ],
+    ctaTitle: 'Have Something to Say?',
+    ctaText: 'Rigorous thinking presented accessibly. That is what we publish.',
   },
-  'guns-gear': {
-    id: 'guns-gear',
-    title: 'Guns, Gear & Shooting Sports',
-    imageLabel: 'Guns & Gear',
-    badge: 'Shooting Sports',
-    href: '/guns-gear.html',
-    pageTitle: 'Guns, Gear & Shooting Sports | Pillar & Pew',
-    metaDescription: 'Practical takes on firearms, gear, and shooting sports at Pillar & Pew.',
-    heroText: 'Practical reviews, training advice, range reports, and hot takes on firearms culture.',
-    icon: 'crosshair',
-    heroBackground: 'linear-gradient(135deg, #0a0a0a 0%, #1a1200 50%, #0d0a00 100%)',
-    titleLine1: 'Guns, Gear',
-    titleAccent: '&',
-    titleRest: ' Shooting Sports',
-    ctaTitle: 'Know Your Guns?',
-    ctaText: 'Technical expertise welcome — but write for engaged enthusiasts, not just operators.',
-    placeholders: [
-      {
-        icon: 'plus-circle',
-        title: 'More Articles Coming',
-        text: 'Range reports, gear reviews & hot takes',
-        linkLabel: 'View Guidelines →',
-      },
-      {
-        icon: 'edit-3',
-        title: 'Write for Us',
-        text: 'Practical expertise from the range',
-        linkLabel: 'Submit →',
-      },
-    ],
-  },
-  'hot-takes': {
-    id: 'hot-takes',
-    title: 'Hot Takes & Culture',
-    imageLabel: 'Hot Takes & Culture',
+  culture: {
+    id: 'culture',
+    title: 'Culture',
+    imageLabel: 'Culture',
     badge: 'Culture',
-    href: '/hot-takes-culture.html',
-    pageTitle: 'Hot Takes & Culture | Pillar & Pew',
-    metaDescription: 'Bold commentary on current events, culture, media, and politics at Pillar & Pew.',
+    href: '/culture.html',
+    pageTitle: 'Culture | Pillar & Pew',
+    metaDescription:
+      'Essays on governance, justice, the common good, and what enduring works reveal about human life.',
     heroText:
-      'Sharp analysis of current events, media critique, and principled takes on politics and society. No NPC energy allowed.',
-    icon: 'zap',
-    heroBackground: 'linear-gradient(135deg, #0a0a0a 0%, #1a0a00 50%, #2d1800 100%)',
-    titleLine1: 'Hot Takes',
-    titleAccent: '&',
-    titleRest: ' Culture',
-    ctaTitle: "Don't Sound Like an NPC",
-    ctaText:
-      'Original insight is valued over rehashing mainstream talking points. Have something real to say? We want it.',
-    placeholders: [
-      {
-        icon: 'plus-circle',
-        title: 'First Take Coming Soon',
-        text: 'Original insight over talking points',
-        linkLabel: 'View Guidelines →',
-      },
-      {
-        icon: 'edit-3',
-        title: 'Have a Take?',
-        text: "Make an argument. Don't bury the lead.",
-        linkLabel: 'Submit →',
-      },
-      {
-        icon: 'trending-up',
-        title: 'Cultural Commentary',
-        text: 'Media, politics, society — with a point of view',
-        linkLabel: 'Learn More →',
-      },
-    ],
+      'Governance, justice, and the common good, together with the literature and arts that still show us what human beings are.',
+    blurb: 'The common good, great letters, and what enduring works reveal.',
+    emptyText: 'Essays on political order, literature, and the arts will be published here.',
+    icon: 'globe',
+    heroBackground: 'linear-gradient(135deg, #0a0a0a 0%, #12100a 50%, #1a1208 100%)',
+    titleLine1: 'Culture',
+    titleAccent: '',
+    titleRest: '',
+    ctaTitle: 'Write on the Common Good',
+    ctaText: 'Governance, justice, literature, and the arts. If the piece has a real argument, send it.',
+  },
+  mysticism: {
+    id: 'mysticism',
+    title: 'Mysticism',
+    imageLabel: 'Mysticism',
+    badge: 'Mysticism',
+    href: '/mysticism.html',
+    pageTitle: 'Mysticism | Pillar & Pew',
+    metaDescription:
+      'Essays on prayer, contemplation, and the knowledge of God that comes by love at Pillar & Pew.',
+    heroText:
+      'Prayer, contemplation, and the knowledge of God that comes by love rather than by argument alone.',
+    blurb: 'Prayer and the knowledge of God that comes by love.',
+    emptyText: 'Essays on prayer, the mystics, and the interior life of the Church are on the way.',
+    icon: 'sun',
+    heroBackground: 'linear-gradient(135deg, #0a0a1a 0%, #0d0a2d 50%, #1a0a0a 100%)',
+    titleLine1: 'Mysticism',
+    titleAccent: '',
+    titleRest: '',
+    ctaTitle: 'Write from Prayer',
+    ctaText: 'The interior life, written with clarity. Submit work that has been lived, not only quoted.',
+  },
+  tradition: {
+    id: 'tradition',
+    title: 'Tradition',
+    imageLabel: 'Tradition',
+    badge: 'Tradition',
+    href: '/tradition.html',
+    pageTitle: 'Tradition | Pillar & Pew',
+    metaDescription:
+      'Essays on Scripture, the Fathers, the liturgy, and the teaching handed on in the Church at Pillar & Pew.',
+    heroText:
+      'What has been handed on: Scripture, the Fathers, the liturgy, and the teaching of the Church.',
+    blurb: 'The faith received: Scripture, the Fathers, and the liturgy.',
+    emptyText: 'Essays on Scripture, the Fathers, the liturgy, and doctrine will be published here.',
+    icon: 'anchor',
+    heroBackground: 'linear-gradient(135deg, #0a0a0a 0%, #14080c 50%, #1a0a0a 100%)',
+    titleLine1: 'Tradition',
+    titleAccent: '',
+    titleRest: '',
+    ctaTitle: 'Hand Something On',
+    ctaText: 'Doctrine and history, received rather than invented. If you can write that way, send the piece.',
   },
 };
 
-export const categoryOrder: CategoryId[] = [
-  'philosophy',
-  'catholic-truth',
-  'guns-gear',
-  'hot-takes',
-];
+export const categoryOrder: CategoryId[] = ['philosophy', 'culture', 'mysticism', 'tradition'];

@@ -3,7 +3,7 @@ title: "The Limits of Liberal Democracy"
 date: "2026-03-08"
 dateLabel: "March 2026"
 cardDate: "March 2026"
-category: "philosophy"
+category: "culture"
 excerpt: "Strauss, Catholic Natural Law, and Nietzsche's Natural Aristocracy illuminate the real stakes of liberalism's failure."
 readTime: "20 min read"
 featured: true
@@ -11,7 +11,7 @@ commentsEnabled: false
 author: "Michael Aavang"
 subtitle: "Strauss’s Classical Natural Right, Catholic Natural Law, and Nietzsche’s Natural Aristocracy"
 icon: "globe"
-badge: "Philosophy"
+badge: "Culture"
 keywords: "Leo Strauss, natural law, Catholic social teaching, Nietzsche, liberal democracy, political philosophy, natural right"
 metaNote: "21 citations"
 ---

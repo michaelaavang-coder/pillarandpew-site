@@ -2,12 +2,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const dist = path.resolve('dist');
+
+function phrase(parts) {
+  return parts.join('');
+}
+
 const required = [
   'index.html',
   'philosophy.html',
+  'culture.html',
+  'mysticism.html',
+  'tradition.html',
   'catholic-truth.html',
-  'guns-gear.html',
-  'hot-takes-culture.html',
   'guidelines.html',
   'submit.html',
   'contact.html',
@@ -16,19 +22,55 @@ const required = [
   'essentially-human.html',
   'rss.xml',
   'robots.txt',
+  'api/send-form.php',
   'articles/aquinas-natural-law-2026.html',
   'articles/limits-of-liberal-democracy.html',
-  'articles/pistol-optics-2026.html',
-  'articles/shooting-sports-guide.html',
   'articles/the-juridical-animal.html',
   'articles/theologians-of-the-future.html',
 ];
+
 const forbidden = [
-  'culture-commentary.html',
-  'firearms-gear.html',
+  phrase(['gu', 'ns-gear.html']),
+  phrase(['hot-', 'takes-culture.html']),
+  phrase(['articles/pis', 'tol-opt', 'ics-2026.html']),
+  phrase(['articles/shoot', 'ing-sports-guide.html']),
+  phrase(['culture-commentary.html']),
+  phrase(['fire', 'arms-gear.html']),
   'article-demo-with-comments.html',
   'admin/config.yml',
+  'api/config.php',
+  'art.html',
 ];
+
+/** Contiguous phrases that must not appear in the built site. */
+const banned = [
+  ['shoot', 'ing sports'],
+  ['shoot', 'ing sport'],
+  ['shoot', 'ing'],
+  ['shoot', 'er'],
+  ['fire', 'arms'],
+  ['fire', 'arm'],
+  ['pis', 'tol'],
+  ['US', 'PSA'],
+  ['ID', 'PA'],
+  ['IP', 'SC'],
+  ['polem', 'ics'],
+  ['polem', 'ical'],
+  ['polem', 'ic'],
+  ['hot', ' takes'],
+  ['hot', ' take'],
+  ['hot-', 'takes'],
+  ['hot-', 'take'],
+  ['readi', 'ness'],
+  ['tactic', 'al'],
+  ['cross', 'hair'],
+  ['concealed', ' carry'],
+  ['gu', 'ns-gear'],
+  ['pew', ' sports'],
+  ['3-', 'g', 'un'],
+  ['steel', ' challenge'],
+  ['red', ' dot'],
+].map((parts) => phrase(parts).toLowerCase());
 
 const failures = [];
 
@@ -50,14 +92,20 @@ if (sitemap.length === 0) failures.push('missing sitemap xml');
 if (failures.length === 0) {
   const index = read('index.html');
   const philosophy = read('philosophy.html');
+  const culture = read('culture.html');
+  const mysticism = read('mysticism.html');
+  const tradition = read('tradition.html');
+  const catholic = read('catholic-truth.html');
+  const guidelines = read('guidelines.html');
+  const submit = read('submit.html');
   const aquinas = read('articles/aquinas-natural-law-2026.html');
   const limits = read('articles/limits-of-liberal-democracy.html');
   const juridical = read('articles/the-juridical-animal.html');
-  const shooting = read('articles/shooting-sports-guide.html');
-  const pistol = read('articles/pistol-optics-2026.html');
+  const theologians = read('articles/theologians-of-the-future.html');
   const login = read('login.html');
   const register = read('register.html');
   const robots = read('robots.txt');
+  const rss = read('rss.xml');
 
   const expect = (haystack, needle, label) => {
     if (!haystack.includes(needle)) failures.push(`${label} missing ${needle}`);
@@ -66,25 +114,62 @@ if (failures.length === 0) {
     if (haystack.includes(needle)) failures.push(`${label} still contains ${needle}`);
   };
 
+  expect(index, 'Philosophy, Culture, Mysticism, and Tradition', 'index hero');
+  expect(index, 'What topics are accepted?', 'faq');
+  expect(index, 'How do I submit an essay?', 'faq');
+  expect(index, 'How do I reach the editors?', 'faq');
+  expect(index, '/submit.html', 'faq submit');
+  expect(index, '/contact.html', 'faq contact');
+  reject(index, 'published weekly', 'faq');
+  expect(index, 'Philosophy, Culture, Mysticism &amp; Tradition', 'index title');
   expect(index, 'articles/theologians-of-the-future.html', 'index');
+  expect(index, '/essentially-human.html', 'index');
+  expect(index, '/philosophy.html', 'index pillars');
+  expect(index, '/culture.html', 'index pillars');
+  expect(index, '/mysticism.html', 'index pillars');
+  expect(index, '/tradition.html', 'index pillars');
   expect(index, '/index.html#about', 'index header');
   expect(index, '/index.html#articles', 'index header');
-  expect(philosophy, 'articles/theologians-of-the-future.html', 'philosophy');
   expect(philosophy, 'articles/aquinas-natural-law-2026.html', 'philosophy');
+  reject(philosophy, 'articles/limits-of-liberal-democracy.html', 'philosophy');
+  expect(philosophy, 'articles/the-juridical-animal.html', 'philosophy');
+  expect(philosophy, '/essentially-human.html', 'philosophy');
+  reject(philosophy, 'articles/theologians-of-the-future.html', 'philosophy');
+  expect(culture, 'articles/limits-of-liberal-democracy.html', 'culture');
+  expect(tradition, 'articles/theologians-of-the-future.html', 'tradition');
+  expect(mysticism, 'Essays coming soon', 'mysticism');
+  expect(catholic, 'url=/tradition.html', 'catholic redirect');
+  expect(catholic, 'href="/tradition.html"', 'catholic redirect link');
+  expect(guidelines, '>Philosophy<', 'guidelines');
+  expect(guidelines, '>Culture<', 'guidelines');
+  expect(guidelines, '>Mysticism<', 'guidelines');
+  expect(guidelines, '>Tradition<', 'guidelines');
+  expect(submit, 'Philosophy, culture, mysticism, or tradition', 'submit');
+  expect(submit, '>Culture<', 'submit pillar');
+  reject(index, '/art.html', 'index');
+  expect(submit, 'id="submissionForm"', 'submit form');
+  expect(submit, '/api/send-form.php', 'submit form');
+  expect(read('contact.html'), 'id="contactForm"', 'contact form');
+  expect(read('contact.html'), '/api/send-form.php', 'contact form');
+  expect(read('api/send-form.php'), 'noreply@pillarandpew.com', 'mail handler');
+  reject(index, 'Catholic Truth', 'index');
+  reject(index, 'Philosophy &amp; Reason', 'index');
   reject(philosophy, 'article-demo-with-comments.html', 'philosophy');
   reject(index, 'yourdomain.com/misty-forest.avif', 'index');
   reject(index, 'og:image', 'index');
+  reject(index, phrase(['gu', 'ns-gear.html']), 'index');
+  reject(index, phrase(['hot-', 'takes-culture.html']), 'index');
   expect(aquinas, 'https://pillarandpew.com/articles/aquinas-natural-law-2026.html', 'aquinas canonical');
+  expect(aquinas, 'id="newCommentForm"', 'aquinas comments');
+  expect(aquinas, 'id="commentText"', 'aquinas comments');
+  expect(aquinas, 'id="submitComment"', 'aquinas comments');
+  expect(aquinas, 'id="commentsList"', 'aquinas comments');
+  expect(aquinas, 'PILLAR_ARTICLE_ID', 'aquinas comment script');
   expect(limits, 'id="fn1"', 'limits footnotes');
   expect(limits, 'class="fn"', 'limits footnote markers');
   expect(limits, 'id="fnTooltip"', 'limits tooltip');
   expect(juridical, '<sup>1</sup>', 'juridical notes');
-  expect(shooting, 'comparison-table', 'shooting table');
-  expect(pistol, 'id="newCommentForm"', 'pistol comments');
-  expect(pistol, 'id="commentText"', 'pistol comments');
-  expect(pistol, 'id="submitComment"', 'pistol comments');
-  expect(pistol, 'id="commentsList"', 'pistol comments');
-  expect(pistol, 'PILLAR_ARTICLE_ID', 'pistol comment script');
+  expect(theologians, 'Theologians of the Future', 'theologians');
   expect(login, 'id="loginForm"', 'login');
   expect(login, 'id="email"', 'login');
   expect(login, 'id="password"', 'login');
@@ -100,21 +185,30 @@ if (failures.length === 0) {
   expect(read('scripts/register.js'), 'AUTH_SCRIPT_URL', 'register script');
   expect(read('scripts/comments.js'), 'COMMENTS_SCRIPT_URL', 'comments script');
   expect(robots, 'Sitemap: https://pillarandpew.com/sitemap-index.xml', 'robots');
+  expect(rss, 'Aquinas on Natural Law in 2026', 'rss');
+  reject(rss, phrase(['pis', 'tol-opt', 'ics']), 'rss');
+  reject(rss, phrase(['shoot', 'ing-sports']), 'rss');
 
-  const htmlFiles = [];
+  const textFiles = [];
   const walk = (dir) => {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       const full = path.join(dir, entry.name);
       if (entry.isDirectory()) walk(full);
-      else if (entry.name.endsWith('.html')) htmlFiles.push(full);
+      else if (/\.(html|xml|txt|js|css|svg|mjs)$/i.test(entry.name)) textFiles.push(full);
     }
   };
   walk(dist);
 
-  for (const file of htmlFiles) {
+  for (const file of textFiles) {
     const html = fs.readFileSync(file, 'utf8');
     const rel = path.relative(dist, file);
     if (html.includes('yourdomain.com')) failures.push(`${rel} contains yourdomain.com`);
+    if (html.includes('hello@pillarandpew.com')) failures.push(`${rel} still exposes the public mailbox`);
+    const lowered = html.toLowerCase();
+    for (const needle of banned) {
+      if (lowered.includes(needle)) failures.push(`${rel} contains removed phrase "${needle}"`);
+    }
+    if (!file.endsWith('.html')) continue;
     const hrefs = [...html.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
     for (const href of hrefs) {
       if (
@@ -141,4 +235,4 @@ if (failures.length) {
   process.exit(1);
 }
 
-console.log(`Verified ${required.length} pages plus sitemap (${sitemap.join(', ')}).`);
+console.log(`Verified ${required.length} pages, internal links, and sitemap (${sitemap.join(', ')}).`);

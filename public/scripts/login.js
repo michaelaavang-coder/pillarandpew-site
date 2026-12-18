@@ -75,7 +75,7 @@ const AUTH_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzRfYFwqhYOa55t
 
                 } catch (error) {
                     console.error('Error:', error);
-                    showAlert('Error logging in. Please try again or contact hello@pillarandpew.com');
+                    showAlert('Error logging in. Please try again, or use the contact form.');
                 } finally {
                     submitBtn.disabled = false;
                     submitBtn.classList.remove('btn-disabled');

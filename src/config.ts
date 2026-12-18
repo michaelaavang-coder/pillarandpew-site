@@ -7,7 +7,7 @@ export const site = {
   name: 'Pillar & Pew',
   url: 'https://pillarandpew.com',
   description:
-    'Bold writing on philosophy, Catholic thought, firearms, and culture. Serious ideas without the academic theatre.',
+    'Essays on philosophy, culture, mysticism, and tradition. Serious ideas without the academic theatre.',
   email: 'hello@pillarandpew.com',
   stripePaymentLink: '',
   authScriptUrl:

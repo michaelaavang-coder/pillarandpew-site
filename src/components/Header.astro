@@ -1,7 +1,10 @@
 ---
+import { categories, categoryOrder } from '../data/categories';
+
 /** About and Articles point at the homepage anchors so they work from every page. */
 const links = [
   { href: '/index.html', label: 'Home' },
+  ...categoryOrder.map((id) => ({ href: categories[id].href, label: categories[id].title })),
   { href: '/index.html#about', label: 'About' },
   { href: '/index.html#articles', label: 'Articles' },
   { href: '/submit.html', label: 'Submit' },

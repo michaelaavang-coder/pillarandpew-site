@@ -3,14 +3,14 @@ title: "Theologians of the Future"
 date: "2026-07-15"
 dateLabel: "July 15, 2026"
 cardDate: "July 2026"
-category: "philosophy"
+category: "tradition"
 excerpt: "Why understanding artificial intelligence will require recovering the vocabulary of theology and scholastic philosophy of mind."
 readTime: "5 min read"
 featured: true
 commentsEnabled: false
 subtitle: "Why understanding artificial intelligence will require recovering the vocabulary of theology and scholastic philosophy of mind."
 icon: "cpu"
-badge: "Philosophy"
+badge: "Tradition"
 ---
 <div class="prose prose-lg max-w-none mb-16">
                 <p class="text-xl leading-relaxed mb-6">

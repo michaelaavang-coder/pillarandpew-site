@@ -1,35 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArticleCard from '../components/ArticleCard.astro';
-import { categories } from '../data/categories';
+import { categories, categoryOrder } from '../data/categories';
 import { getArticles } from '../lib/articles';
 import { site } from '../config';
 
 const articles = (await getArticles()).filter((article) => article.data.featured);
-const pillars = [
-  {
-    category: categories.philosophy,
-    blurb: 'Deep dives into classical thought and modern applications',
-  },
-  {
-    category: categories['catholic-truth'],
-    blurb: 'Unapologetic defense of the Faith',
-  },
-  {
-    category: categories['guns-gear'],
-    blurb: 'Practical takes on firearms and tactical equipment',
-  },
-  {
-    category: categories['hot-takes'],
-    blurb: 'Bold commentary on current issues',
-  },
-];
+const pillars = categoryOrder.map((id) => categories[id]);
 ---
 
 <BaseLayout
-  title="Pillar & Pew | Faith, Reason & Readiness"
+  title="Pillar & Pew | Philosophy, Culture, Mysticism & Tradition"
   description={site.description}
-  keywords="philosophy, Catholic apologetics, firearms, shooting sports, natural law, conservative commentary"
+  keywords="philosophy, culture, mysticism, tradition, Catholic thought, natural law"
 >
   <div
     id="welcomeBanner"
@@ -47,7 +30,7 @@ const pillars = [
           PILLAR &amp; PEW
         </h1>
         <h2 class="text-2xl md:text-3xl font-bold text-red-500 mb-8">
-          Reason, Philosophy, Catholic Polemics - and Shooting Sports Hot Takes
+          Philosophy, Culture, Mysticism, and Tradition
         </h2>
         <div class="flex gap-4 justify-center flex-wrap">
           <a href="#articles" class="bg-red-600 hover:bg-red-700 text-white px-8 py-3 rounded-none font-bold uppercase tracking-wider transition">Read the Latest</a>
@@ -63,7 +46,7 @@ const pillars = [
   <section class="py-20 px-4 max-w-4xl mx-auto" id="about">
     <h2 class="text-4xl font-black uppercase mb-8 text-center">What is <span class="text-red-600">Pillar &amp; Pew</span>?</h2>
     <p class="text-xl text-center mb-12">
-      Serious ideas without the academic theatre. A hub for bold writing that stands firm like pillars: deep dives into philosophy, distilled Catholic thought, and fun takes on firearms, gear, and shooting sports.
+      Serious ideas without the academic theatre. Writing that stands on four pillars: philosophy, culture, mysticism, and tradition.
     </p>
     <div class="h-1 bg-gradient-to-r from-black via-red-600 to-black my-16"></div>
   </section>
@@ -71,14 +54,14 @@ const pillars = [
   <section class="py-16 bg-gray-100">
     <div class="max-w-6xl mx-auto px-4">
       <h2 class="text-4xl font-black uppercase mb-12 text-center">The <span class="text-red-600">Core Pillars</span></h2>
-      <div class="grid md:grid-cols-4 gap-8">
+      <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-8">
         {
           pillars.map((pillar) => (
             <div class="bg-white p-8 shadow-lg border-t-4 border-red-600">
-              <i data-feather={pillar.category.icon} class="w-12 h-12 mb-4 text-red-600" />
-              <h3 class="text-2xl font-bold mb-3">{pillar.category.title}</h3>
+              <i data-feather={pillar.icon} class="w-12 h-12 mb-4 text-red-600" />
+              <h3 class="text-2xl font-bold mb-3">{pillar.title}</h3>
               <p class="mb-4">{pillar.blurb}</p>
-              <a href={pillar.category.href} class="text-red-600 font-bold hover:underline">
+              <a href={pillar.href} class="text-red-600 font-bold hover:underline">
                 Explore →
               </a>
             </div>
@@ -123,26 +106,31 @@ const pillars = [
   </section>
 
   <section class="py-20 bg-gray-100">
-    <div class="max-w-4xl mx-auto px-4">
+    <div class="max-w-6xl mx-auto px-4">
       <h2 class="text-4xl font-black uppercase mb-8 text-center">Who Can <span class="text-red-600">Contribute</span>?</h2>
       <p class="text-xl text-center mb-12">
         Serious writers from all backgrounds and skill levels who value truth, reason, and principled discourse are welcome to contribute.
       </p>
-      <div class="grid md:grid-cols-3 gap-8">
+      <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-8">
         <div class="text-center">
           <i data-feather="book-open" class="w-10 h-10 mx-auto mb-4 text-red-600"></i>
           <h3 class="font-bold mb-2">Philosophers</h3>
-          <p class="text-sm">Deep thinkers exploring timeless truths</p>
+          <p class="text-sm">Writers on being, knowledge, and the good</p>
         </div>
         <div class="text-center">
-          <i data-feather="heart" class="w-10 h-10 mx-auto mb-4 text-red-600"></i>
-          <h3 class="font-bold mb-2">Educated Catholics and Orthodox</h3>
-          <p class="text-sm">Those with enough love of history and philosophy to understand their faith</p>
+          <i data-feather="globe" class="w-10 h-10 mx-auto mb-4 text-red-600"></i>
+          <h3 class="font-bold mb-2">Writers on the Common Good</h3>
+          <p class="text-sm">Governance, great letters, and the arts</p>
         </div>
         <div class="text-center">
-          <i data-feather="crosshair" class="w-10 h-10 mx-auto mb-4 text-red-600"></i>
-          <h3 class="font-bold mb-2">Shooting Enthusiasts</h3>
-          <p class="text-sm">Practical knowledge from the range</p>
+          <i data-feather="sun" class="w-10 h-10 mx-auto mb-4 text-red-600"></i>
+          <h3 class="font-bold mb-2">Contemplatives</h3>
+          <p class="text-sm">Writers on prayer and the interior life</p>
+        </div>
+        <div class="text-center">
+          <i data-feather="anchor" class="w-10 h-10 mx-auto mb-4 text-red-600"></i>
+          <h3 class="font-bold mb-2">Heirs of the Tradition</h3>
+          <p class="text-sm">Writers on Scripture, the Fathers, and the liturgy</p>
         </div>
       </div>
     </div>
@@ -177,16 +165,22 @@ const pillars = [
       <h2 class="text-4xl font-black uppercase mb-12 text-center">Featured <span class="text-red-600">Articles</span></h2>
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
         {articles.map((article) => <ArticleCard article={article} variant="home" />)}
+        <article class="bg-white shadow-lg overflow-hidden transition-transform hover:transform hover:-translate-y-1">
+          <div class="w-full h-48 bg-gradient-to-br from-gray-800 to-black flex items-center justify-center">
+            <div class="text-center">
+              <i data-feather="book-open" class="w-16 h-16 mx-auto mb-2 text-red-600"></i>
+              <p class="text-white font-bold">Philosophy</p>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold mb-2">Essentially Human</h3>
+            <p class="text-gray-600 mb-4">What defines human being in an age of artificial intelligence?</p>
+            <a href="/essentially-human.html" class="text-red-600 font-bold hover:underline">Read More →</a>
+          </div>
+        </article>
       </div>
       <p class="text-center mt-10 text-sm text-gray-500">
-        Browse by pillar:
-        <a href="/philosophy.html" class="text-red-600 font-bold hover:underline">Philosophy &amp; Reason</a>
-        ·
-        <a href="/catholic-truth.html" class="text-red-600 font-bold hover:underline">Catholic Truth</a>
-        ·
-        <a href="/guns-gear.html" class="text-red-600 font-bold hover:underline">Guns, Gear &amp; Shooting Sports</a>
-        ·
-        <a href="/hot-takes-culture.html" class="text-red-600 font-bold hover:underline">Hot Takes &amp; Culture</a>
+        Browse by pillar:&nbsp;<a href="/philosophy.html" class="text-red-600 font-bold hover:underline">Philosophy</a>&nbsp;·&nbsp;<a href="/culture.html" class="text-red-600 font-bold hover:underline">Culture</a>&nbsp;·&nbsp;<a href="/mysticism.html" class="text-red-600 font-bold hover:underline">Mysticism</a>&nbsp;·&nbsp;<a href="/tradition.html" class="text-red-600 font-bold hover:underline">Tradition</a>
       </p>
     </div>
   </section>
@@ -196,15 +190,23 @@ const pillars = [
     <div class="space-y-4">
       <details class="border-b border-gray-300 pb-4">
         <summary class="font-bold text-lg cursor-pointer">What topics are accepted?</summary>
-        <p class="mt-2">Pillar &amp; Pew publishes content on philosophy, Catholic apologetics, firearms, gear reviews, and cultural commentary that aligns with these principles.</p>
+        <p class="mt-2">Topics will fall under the four pillars: <strong>Philosophy</strong> treats questions of ultimate reality in pursuit of Truth. <strong>Culture</strong> treats great literature, the arts, and current events in pursuit of the Good. <strong>Mysticism</strong> treats questions of ultimate reality through ascetic labor. <strong>Tradition</strong> treats what has been handed on from the past.</p>
       </details>
       <details class="border-b border-gray-300 pb-4">
-        <summary class="font-bold text-lg cursor-pointer">What's the comment policy?</summary>
-        <p class="mt-2">Vigorous but charitable discussion is encouraged. Personal attacks will be removed.</p>
+        <summary class="font-bold text-lg cursor-pointer">How do I submit an essay?</summary>
+        <p class="mt-2">Use the form on the <a href="/submit.html" class="text-red-600 font-bold hover:underline">Submit</a> page. Send a Google Doc or other draft link, paste the draft, or attach a .docx, .doc, .pdf, .txt, or .md file no larger than 5 MB. Name the pillar and the title, and add a short note about yourself. Read the <a href="/guidelines.html" class="text-red-600 font-bold hover:underline">guidelines</a> first.</p>
       </details>
       <details class="border-b border-gray-300 pb-4">
-        <summary class="font-bold text-lg cursor-pointer">How often is content published?</summary>
-        <p class="mt-2">New articles are published weekly, with occasional special editions.</p>
+        <summary class="font-bold text-lg cursor-pointer">How do I reach the editors?</summary>
+        <p class="mt-2">Use the form on the <a href="/contact.html" class="text-red-600 font-bold hover:underline">Contact</a> page. We aim to answer within a few days.</p>
+      </details>
+      <details class="border-b border-gray-300 pb-4">
+        <summary class="font-bold text-lg cursor-pointer">What is the comment policy?</summary>
+        <p class="mt-2">Argument is welcome. Charity is required. Personal attacks are removed. An account is required to comment.</p>
+      </details>
+      <details class="border-b border-gray-300 pb-4">
+        <summary class="font-bold text-lg cursor-pointer">When will I hear about a submission?</summary>
+        <p class="mt-2">Submissions are read within two to three weeks. A reply is sent only when a piece is accepted.</p>
       </details>
     </div>
   </section>
@@ -224,9 +226,14 @@ const pillars = [
     <h2 class="text-4xl font-black uppercase mb-8 text-center">Get in <span class="text-red-600">Touch</span></h2>
     <div class="text-center">
       <p class="text-xl mb-6">Have questions or want to submit your work?</p>
-      <a href="mailto:hello@pillarandpew.com" class="inline-block bg-red-600 hover:bg-red-700 text-white px-8 py-3 rounded-none font-bold uppercase tracking-wider transition">
-        Email Us
-      </a>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/contact.html" class="inline-block bg-red-600 hover:bg-red-700 text-white px-8 py-3 rounded-none font-bold uppercase tracking-wider transition">
+          Contact Us
+        </a>
+        <a href="/submit.html" class="inline-block border-2 border-black hover:bg-black hover:text-white text-black px-8 py-3 rounded-none font-bold uppercase tracking-wider transition">
+          Submit a Piece
+        </a>
+      </div>
     </div>
   </section>
 

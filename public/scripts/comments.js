@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded', function () {
       }, 7000);
       successMessage.scrollIntoView({ behavior: 'smooth' });
     } catch (error) {
-      alert('Error posting comment. Please try again or email hello@pillarandpew.com');
+      alert('Error posting comment. Please try again, or use the contact form.');
     } finally {
       submitBtn.disabled = false;
       submitBtn.innerHTML = 'Post Comment';

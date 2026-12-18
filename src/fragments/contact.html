@@ -1,25 +1,52 @@
 <!-- Header Section -->
 <section class="bg-black text-white py-20 px-4">
     <div class="max-w-4xl mx-auto text-center">
-        <h1 class="font-montserrat text-5xl md:text-6xl font-black uppercase mb-4">
-            Contact Us
-        </h1>
+            <h1 class="font-montserrat text-5xl md:text-6xl font-black uppercase mb-4">
+                Contact Us
+            </h1>
+            <p class="text-xl text-gray-300">Questions and submissions on philosophy, culture, mysticism, and tradition.</p>
     </div>
 </section>
 <!-- Main Contact Content -->
 <section class="py-16 px-4 max-w-3xl mx-auto">
-    <!-- Email CTA -->
-    <div class="text-center mb-16">
-        <div class="inline-flex items-center justify-center w-20 h-20 bg-red-600 rounded-full mb-6">
-            <i data-feather="mail" class="w-10 h-10 text-white"></i>
+    <div class="mb-16">
+        <div class="text-center mb-10">
+            <div class="inline-flex items-center justify-center w-20 h-20 bg-red-600 rounded-full mb-6">
+                <i data-feather="mail" class="w-10 h-10 text-white"></i>
+            </div>
+            <h2 class="text-3xl font-black uppercase mb-4">Send a Message</h2>
+            <p class="text-lg text-gray-600">
+                Questions, feedback, or anything else. Article drafts belong on the
+                <a href="/submit.html" class="text-red-600 font-bold hover:underline">submission form</a>.
+            </p>
         </div>
-        <h2 class="text-3xl font-black uppercase mb-4">Send Us an Email</h2>
-        <p class="text-lg text-gray-600 mb-8">
-            For questions, feedback, article submissions, or anything else — drop us a line at:
-        </p>
-        <a href="mailto:hello@pillarandpew.com" class="inline-block bg-red-600 hover:bg-red-700 text-white px-10 py-4 font-bold uppercase tracking-wider transition text-lg">
-            hello@pillarandpew.com
-        </a>
+        <form id="contactForm" class="pillar-form bg-white border-2 border-black p-8" novalidate>
+            <div id="contactNotice" class="form-notice" role="status"></div>
+            <input type="hidden" name="form_type" value="contact">
+            <div class="form-hp" aria-hidden="true">
+                <label for="company_website">Company website</label>
+                <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="mb-6">
+                <label for="contactName" class="block font-bold mb-2 uppercase text-sm">Name <span class="text-red-600">*</span></label>
+                <input class="form-input" type="text" id="contactName" name="name" required maxlength="120" autocomplete="name">
+            </div>
+            <div class="mb-6">
+                <label for="contactEmail" class="block font-bold mb-2 uppercase text-sm">Email <span class="text-red-600">*</span></label>
+                <input class="form-input" type="email" id="contactEmail" name="email" required maxlength="200" autocomplete="email">
+            </div>
+            <div class="mb-6">
+                <label for="contactSubject" class="block font-bold mb-2 uppercase text-sm">Subject <span class="text-red-600">*</span></label>
+                <input class="form-input" type="text" id="contactSubject" name="subject" required maxlength="200">
+            </div>
+            <div class="mb-6">
+                <label for="contactMessage" class="block font-bold mb-2 uppercase text-sm">Message <span class="text-red-600">*</span></label>
+                <textarea class="form-input" id="contactMessage" name="message" required maxlength="8000" rows="7"></textarea>
+            </div>
+            <button type="submit" id="contactSubmit" class="w-full bg-red-600 hover:bg-red-700 text-white px-8 py-4 font-bold uppercase tracking-wider transition">
+                Send Message
+            </button>
+        </form>
     </div>
     <div class="h-px bg-gray-200 my-16"></div>
     <!-- What to Include -->
@@ -32,8 +59,8 @@
                     <i data-feather="message-circle" class="w-6 h-6 text-red-600 mr-3"></i>
                     <h3 class="text-xl font-bold">General Inquiries</h3>
                 </div>
-                <p class="text-gray-600 mb-4">Questions, feedback, or just want to say hello.</p>
-                <p class="text-sm text-gray-500">Use any subject line you like. We'll get back to you as soon as we can.</p>
+                <p class="text-gray-600 mb-4">Questions, feedback, or a note about the site.</p>
+                <p class="text-sm text-gray-500">Use the form above. A subject line and a clear message are enough.</p>
             </div>
             <!-- Article Submissions -->
             <div class="border-2 border-red-600 p-8">
@@ -41,22 +68,22 @@
                     <i data-feather="edit-3" class="w-6 h-6 text-red-600 mr-3"></i>
                     <h3 class="text-xl font-bold">Article Submissions</h3>
                 </div>
-                <p class="text-gray-600 mb-4">Want to contribute? Send your piece our way.</p>
+                <p class="text-gray-600 mb-4">Want to contribute? Use the submission form.</p>
                 <ul class="text-sm text-gray-600 space-y-2 mb-4">
                     <li class="flex items-start">
                         <i data-feather="check" class="w-4 h-4 mr-2 text-red-600 flex-shrink-0 mt-0.5"></i>
-                        <span>Subject: "Article Submission: [Your Title]"</span>
+                        <span>Choose a pillar and title</span>
                     </li>
                     <li class="flex items-start">
                         <i data-feather="check" class="w-4 h-4 mr-2 text-red-600 flex-shrink-0 mt-0.5"></i>
-                        <span>Attach a Word doc or link a Google Doc</span>
+                        <span>Paste a draft, attach a file, or add a Google Doc link</span>
                     </li>
                     <li class="flex items-start">
                         <i data-feather="check" class="w-4 h-4 mr-2 text-red-600 flex-shrink-0 mt-0.5"></i>
-                        <span>Brief intro about yourself</span>
+                        <span>A brief note about yourself</span>
                     </li>
                 </ul>
-                <a href="/guidelines.html" class="text-red-600 font-bold hover:underline text-sm">Read full submission guidelines →</a>
+                <a href="/submit.html" class="text-red-600 font-bold hover:underline text-sm">Open the submission form →</a>
             </div>
         </div>
     </div>
@@ -65,7 +92,37 @@
     <div class="text-center mb-16">
         <i data-feather="clock" class="w-8 h-8 mx-auto mb-4 text-red-600"></i>
         <h3 class="text-xl font-bold mb-2">Response Time</h3>
-        <p class="text-gray-600">We aim to respond to all inquiries within a few days. Article submissions are reviewed within 2–3 weeks.</p>
+        <p class="text-gray-600">We aim to respond to messages within a few days. Article submissions are reviewed within 2–3 weeks. Only accepted pieces receive a reply.</p>
     </div>
 </section>
+<script>
+    document.getElementById('contactForm').addEventListener('submit', async function (event) {
+        event.preventDefault();
+        var form = event.currentTarget;
+        var notice = document.getElementById('contactNotice');
+        var button = document.getElementById('contactSubmit');
+        notice.className = 'form-notice';
+        notice.textContent = '';
+        button.disabled = true;
+        button.textContent = 'Sending…';
+        try {
+            var response = await fetch('/api/send-form.php', { method: 'POST', body: new FormData(form) });
+            var payload = await response.json().catch(function () { return null; });
+            if (response.ok && payload && payload.ok) {
+                notice.className = 'form-notice is-success';
+                notice.textContent = payload.message || 'Thank you. Your message has been sent.';
+                form.reset();
+            } else {
+                notice.className = 'form-notice is-error';
+                notice.textContent = (payload && payload.error) || 'Your message could not be sent. Please try again.';
+            }
+        } catch (error) {
+            notice.className = 'form-notice is-error';
+            notice.textContent = 'Your message could not be sent. Please try again.';
+        } finally {
+            button.disabled = false;
+            button.textContent = 'Send Message';
+        }
+    });
+</script>
 <!-- Footer -->

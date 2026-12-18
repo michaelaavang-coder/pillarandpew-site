@@ -30,11 +30,11 @@ A claim that needs a note.[^1]
 [^1]: The citation.
 ```
 
-`category` is one of `philosophy`, `catholic-truth`, `guns-gear`, or `hot-takes`. That choice places the essay on the matching pillar page. `featured: true` also puts it on the homepage. `commentsEnabled: true` turns on the existing Google Apps Script comment form. `icon` is a [Feather](https://feathericons.com/) name.
+`category` is `philosophy`, `culture`, `mysticism`, or `tradition`. That choice places the essay on the matching pillar page. `featured: true` also puts it on the homepage. `commentsEnabled: true` turns on the existing Google Apps Script comment form. `icon` is a [Feather](https://feathericons.com/) name.
 
 Set `draft: true` to keep an essay out of the build. Optional `paymentLink` is a Stripe Payment Link (`https://buy.stripe.com/…`) for that essay only. A site-wide link can live in `stripePaymentLink` inside `src/config.ts`; leave it empty until checkout is ready.
 
-Tables, footnotes, and emphasis are normal Markdown. The older essays keep a few HTML blocks (the footnote tooltips in *The Limits of Liberal Democracy*, the callout in *The Artificial Body*, and the comparison table in *So You Want to Compete*). New essays do not need that.
+Tables, footnotes, and emphasis are normal Markdown. The older essays keep a few HTML blocks (the footnote tooltips in *The Limits of Liberal Democracy* and the callout in *The Artificial Body*). New essays do not need that.
 
 `essentially-human.html` stays at that exact URL. It is a standalone page in `src/pages/`, not part of the essay collection.
 
@@ -70,6 +70,7 @@ In the GitHub repo: **Settings → Secrets and variables → Actions → New rep
 | `HOSTINGER_FTP_REMOTE_DIR` | Optional. Defaults to `public_html` |
 | `HOSTINGER_FTP_PROTOCOL` | Optional. `ftps` (default) or `sftp` |
 | `HOSTINGER_FTP_PORT` | Optional. `21` for FTPS, or Hostinger’s SFTP port (often `65002`) |
+| `CONTACT_EMAIL` | Address that receives the contact and submission forms. The deploy job writes it into `dist/api/config.php` only. Do not commit it. |
 
 After the secrets are saved, a push to `main` builds `dist/` and mirrors it to that directory. The mirror does not delete other files already on the server. Confirm the remote directory is the site’s document root before the first upload.
 
