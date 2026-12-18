@@ -3,13 +3,24 @@ import ArticleCard from './ArticleCard.astro';
 import type { Category } from '../data/categories';
 import type { Article } from '../lib/articles';
 
+export interface ExtraCard {
+  icon: string;
+  badge: string;
+  title: string;
+  excerpt: string;
+  dateText: string;
+  readTime: string;
+  href: string;
+}
+
 interface Props {
   category: Category;
   articles: Article[];
+  extras?: ExtraCard[];
 }
 
-const { category, articles } = Astro.props;
-const showPlaceholders = articles.length === 0;
+const { category, articles, extras = [] } = Astro.props;
+const showPlaceholders = articles.length === 0 && extras.length === 0;
 ---
 
 <section class="py-24 px-4 text-white" style={`background: ${category.heroBackground}`}>
@@ -29,6 +40,31 @@ const showPlaceholders = articles.length === 0;
     <h2 class="text-3xl font-black uppercase mb-12 border-b-4 border-red-600 pb-4">All Articles</h2>
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
       {articles.map((article) => <ArticleCard article={article} variant="listing" />)}
+      {
+        extras.map((card) => (
+          <article class="article-card bg-white border border-gray-200 overflow-hidden">
+            <div class="w-full h-48 bg-gradient-to-br from-gray-900 to-black flex items-center justify-center">
+              <div class="text-center px-4">
+                <i data-feather={card.icon} class="w-12 h-12 mx-auto mb-2 text-red-500" />
+                <p class="text-white font-bold text-sm uppercase tracking-wide">{category.imageLabel}</p>
+              </div>
+            </div>
+            <div class="p-6">
+              <span class="category-badge mb-3 inline-block">{card.badge}</span>
+              <h3 class="text-xl font-black mb-2 leading-tight">{card.title}</h3>
+              <p class="text-gray-600 text-sm mb-4 leading-relaxed">{card.excerpt}</p>
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-xs text-gray-400 uppercase tracking-wide">
+                  {card.dateText} &bull; {card.readTime}
+                </span>
+                <a href={card.href} class="text-red-600 font-bold text-sm hover:underline whitespace-nowrap">
+                  Read →
+                </a>
+              </div>
+            </div>
+          </article>
+        ))
+      }
       {
         showPlaceholders &&
           category.placeholders.map((card) => (

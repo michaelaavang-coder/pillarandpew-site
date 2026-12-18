@@ -30,11 +30,11 @@ A claim that needs a note.[^1]
 [^1]: The citation.
 ```
 
-`category` is one of `philosophy`, `catholic-truth`, `guns-gear`, or `hot-takes`. That choice places the essay on the matching pillar page. `featured: true` also puts it on the homepage. `commentsEnabled: true` turns on the existing Google Apps Script comment form. `icon` is a [Feather](https://feathericons.com/) name.
+`category` is `philosophy` or `catholic-truth`. That choice places the essay on the matching pillar page. `featured: true` also puts it on the homepage. `commentsEnabled: true` turns on the existing Google Apps Script comment form. `icon` is a [Feather](https://feathericons.com/) name.
 
 Set `draft: true` to keep an essay out of the build. Optional `paymentLink` is a Stripe Payment Link (`https://buy.stripe.com/…`) for that essay only. A site-wide link can live in `stripePaymentLink` inside `src/config.ts`; leave it empty until checkout is ready.
 
-Tables, footnotes, and emphasis are normal Markdown. The older essays keep a few HTML blocks (the footnote tooltips in *The Limits of Liberal Democracy*, the callout in *The Artificial Body*, and the comparison table in *So You Want to Compete*). New essays do not need that.
+Tables, footnotes, and emphasis are normal Markdown. The older essays keep a few HTML blocks (the footnote tooltips in *The Limits of Liberal Democracy* and the callout in *The Artificial Body*). New essays do not need that.
 
 `essentially-human.html` stays at that exact URL. It is a standalone page in `src/pages/`, not part of the essay collection.
 

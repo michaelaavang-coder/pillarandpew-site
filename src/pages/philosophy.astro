@@ -6,8 +6,19 @@ import { getArticles } from '../lib/articles';
 
 const category = categories.philosophy;
 const articles = (await getArticles()).filter((article) => article.data.category === 'philosophy');
+const extras = [
+  {
+    icon: 'book-open',
+    badge: 'Philosophy',
+    title: 'Essentially Human',
+    excerpt: 'What defines human being in an age of artificial intelligence?',
+    dateText: 'Feb 3, 2026',
+    readTime: '10 min read',
+    href: '/essentially-human.html',
+  },
+];
 ---
 
 <BaseLayout title={category.pageTitle} description={category.metaDescription}>
-  <CategoryPage category={category} articles={articles} />
+  <CategoryPage category={category} articles={articles} extras={extras} />
 </BaseLayout>
