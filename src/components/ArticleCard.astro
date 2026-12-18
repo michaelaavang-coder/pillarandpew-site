@@ -1,5 +1,7 @@
 ---
+import ArtFrame from './ArtFrame.astro';
 import { categories, type CategoryId } from '../data/categories';
+import { artworkForArticle } from '../lib/artwork';
 import { articleHref, formatDate, type Article } from '../lib/articles';
 
 interface Props {
@@ -10,49 +12,23 @@ interface Props {
 const { article, variant = 'listing' } = Astro.props;
 const category = categories[article.data.category as CategoryId];
 const href = articleHref(article);
-const icon = article.data.icon || category.icon;
 const badge = article.data.badge || category.badge;
 const dateText = article.data.cardDate || article.data.dateLabel || formatDate(article.data.date);
+const art = artworkForArticle(article.id, article.data.category);
 ---
 
-{
-  variant === 'home' ? (
-    <article class="bg-white shadow-lg overflow-hidden transition-transform hover:transform hover:-translate-y-1">
-      <div class="w-full h-48 bg-gradient-to-br from-gray-800 to-black flex items-center justify-center">
-        <div class="text-center">
-          <i data-feather={icon} class="w-16 h-16 mx-auto mb-2 text-red-600" />
-          <p class="text-white font-bold">{category.imageLabel}</p>
-        </div>
-      </div>
-      <div class="p-6">
-        <h3 class="text-2xl font-bold mb-2">{article.data.title}</h3>
-        <p class="text-gray-600 mb-4">{article.data.excerpt}</p>
-        <a href={href} class="text-red-600 font-bold hover:underline">
-          Read More →
-        </a>
-      </div>
-    </article>
-  ) : (
-    <article class="article-card bg-white border border-gray-200 overflow-hidden">
-      <div class="w-full h-48 bg-gradient-to-br from-gray-900 to-black flex items-center justify-center">
-        <div class="text-center px-4">
-          <i data-feather={icon} class="w-12 h-12 mx-auto mb-2 text-red-500" />
-          <p class="text-white font-bold text-sm uppercase tracking-wide">{category.imageLabel}</p>
-        </div>
-      </div>
-      <div class="p-6">
-        <span class="category-badge mb-3 inline-block">{badge}</span>
-        <h3 class="text-xl font-black mb-2 leading-tight">{article.data.title}</h3>
-        <p class="text-gray-600 text-sm mb-4 leading-relaxed">{article.data.excerpt}</p>
-        <div class="flex items-center justify-between gap-3">
-          <span class="text-xs text-gray-400 uppercase tracking-wide">
-            {dateText} &bull; {article.data.readTime}
-          </span>
-          <a href={href} class="text-red-600 font-bold text-sm hover:underline whitespace-nowrap">
-            Read →
-          </a>
-        </div>
-      </div>
-    </article>
-  )
-}
+<article class:list={['story-card', variant === 'home' && 'story-card-home']}>
+  <a href={href} class="story-link">
+    <ArtFrame src={art.src} alt={art.alt} />
+    <div class="story-body">
+      <p class="story-kicker">{badge}</p>
+      <h3>{article.data.title}</h3>
+      <p class="story-excerpt">{article.data.excerpt}</p>
+      <p class="story-meta">
+        <span>{dateText}</span>
+        <span aria-hidden="true">·</span>
+        <span>{article.data.readTime}</span>
+      </p>
+    </div>
+  </a>
+</article>

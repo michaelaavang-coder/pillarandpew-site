@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CategoryPage from '../components/CategoryPage.astro';
 import { categories } from '../data/categories';
+import { essentiallyHumanArt } from '../lib/artwork';
 import { getArticles } from '../lib/articles';
 
 const category = categories.philosophy;
@@ -15,6 +16,8 @@ const extras = [
     dateText: 'Feb 3, 2026',
     readTime: '10 min read',
     href: '/essentially-human.html',
+    image: essentiallyHumanArt.src,
+    imageAlt: essentiallyHumanArt.alt,
   },
 ];
 ---

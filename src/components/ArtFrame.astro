@@ -1,0 +1,21 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  eager?: boolean;
+}
+
+const { src, alt, eager = false } = Astro.props;
+---
+
+<div class="art-frame">
+  <img
+    src={src}
+    alt={alt}
+    width="1200"
+    height="800"
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+    fetchpriority={eager ? 'high' : 'low'}
+  />
+</div>

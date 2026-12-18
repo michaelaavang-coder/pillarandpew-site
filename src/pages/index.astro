@@ -1,11 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ArtFrame from '../components/ArtFrame.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import { categories, categoryOrder } from '../data/categories';
-import { getArticles } from '../lib/articles';
+import { artworkForArticle, essentiallyHumanArt, pillarArtwork } from '../lib/artwork';
+import { articleHref, getArticles } from '../lib/articles';
 import { site } from '../config';
 
-const articles = (await getArticles()).filter((article) => article.data.featured);
+const featured = (await getArticles()).filter((article) => article.data.featured);
+const lead = featured[0];
+const leadCategory = categories[lead.data.category];
+const leadHref = articleHref(lead);
+const leadArt = artworkForArticle(lead.id, lead.data.category);
+const rest = featured.slice(1);
+const cutoff = new Date('2026-02-03T00:00:00Z');
+const newer = rest.filter((article) => article.data.date >= cutoff);
+const older = rest.filter((article) => article.data.date < cutoff);
 const pillars = categoryOrder.map((id) => categories[id]);
 ---
 
@@ -14,225 +24,154 @@ const pillars = categoryOrder.map((id) => categories[id]);
   description={site.description}
   keywords="philosophy, culture, mysticism, tradition, Catholic thought, natural law"
 >
-  <div
-    id="welcomeBanner"
-    style="display: none; background: linear-gradient(135deg, #c8102e 0%, #a00d26 100%); color: white; padding: 1rem 2rem; text-align: center; font-weight: bold; box-shadow: 0 2px 10px rgba(0,0,0,0.2);"
-  >
-    <i data-feather="user-check" style="width: 20px; height: 20px; display: inline-block; vertical-align: middle; margin-right: 8px;"></i>
+  <div id="welcomeBanner" class="welcome-banner" style="display: none;">
+    <i data-feather="user-check"></i>
     <span id="welcomeMessage"></span>
   </div>
 
-  <section class="relative h-screen bg-black overflow-hidden">
-    <div class="absolute inset-0 bg-red-900 opacity-20"></div>
-    <div class="relative h-full flex items-center justify-center text-center px-4">
-      <div class="max-w-4xl mx-auto">
-        <h1 class="font-montserrat text-6xl md:text-8xl font-black uppercase text-white mb-4 tracking-tighter">
-          PILLAR &amp; PEW
-        </h1>
-        <h2 class="text-2xl md:text-3xl font-bold text-red-500 mb-8">
-          Philosophy, Culture, Mysticism, and Tradition
-        </h2>
-        <div class="flex gap-4 justify-center flex-wrap">
-          <a href="#articles" class="bg-red-600 hover:bg-red-700 text-white px-8 py-3 rounded-none font-bold uppercase tracking-wider transition">Read the Latest</a>
-          <a href="/submit.html" class="border-2 border-white hover:bg-white hover:text-black text-white px-8 py-3 rounded-none font-bold uppercase tracking-wider transition">Submit Your Piece</a>
-        </div>
+  <section class="hero nebula">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="hero-kicker">A contemplative journal</p>
+        <h1 class="hero-title">Pillar <span class="amp">&amp;</span> Pew</h1>
+        <p class="hero-tagline">Philosophy, Culture, Mysticism, and Tradition</p>
+        <p class="hero-dek">Serious ideas without the academic theatre. Writing meant to be read slowly.</p>
+      </div>
+
+      <article class="feature-card">
+        <a href={leadHref} class="feature-hit">
+          <ArtFrame src={leadArt.src} alt={leadArt.alt} eager />
+          <div class="feature-body">
+            <p class="story-kicker">Featured essay · {leadCategory.title}</p>
+            <h2>{lead.data.title}</h2>
+            <p class="feature-excerpt">{lead.data.excerpt}</p>
+            <p class="story-meta">
+              <span>{lead.data.dateLabel || lead.data.cardDate}</span>
+              <span aria-hidden="true">·</span>
+              <span>{lead.data.readTime}</span>
+            </p>
+            <span class="btn btn-oxblood">Read the Essay</span>
+          </div>
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="articles">
+    <div class="wrap">
+      <h2 class="section-title">Latest writing</h2>
+      <hr class="section-rule" />
+      <div class="essay-grid">
+        {newer.map((article) => <ArticleCard article={article} variant="home" />)}
+        <article class="story-card story-card-home">
+          <a href="/essentially-human.html" class="story-link">
+            <ArtFrame src={essentiallyHumanArt.src} alt={essentiallyHumanArt.alt} />
+            <div class="story-body">
+              <p class="story-kicker">Philosophy</p>
+              <h3>Essentially Human</h3>
+              <p class="story-excerpt">What defines human being in an age of artificial intelligence?</p>
+              <p class="story-meta">
+                <span>Feb 3, 2026</span>
+                <span aria-hidden="true">·</span>
+                <span>10 min read</span>
+              </p>
+            </div>
+          </a>
+        </article>
+        {older.map((article) => <ArticleCard article={article} variant="home" />)}
       </div>
     </div>
-    <div class="absolute bottom-10 left-0 right-0 flex justify-center">
-      <i data-feather="chevron-down" class="text-white animate-bounce w-12 h-12"></i>
-    </div>
   </section>
 
-  <section class="py-20 px-4 max-w-4xl mx-auto" id="about">
-    <h2 class="text-4xl font-black uppercase mb-8 text-center">What is <span class="text-red-600">Pillar &amp; Pew</span>?</h2>
-    <p class="text-xl text-center mb-12">
-      Serious ideas without the academic theatre. Writing that stands on four pillars: philosophy, culture, mysticism, and tradition.
-    </p>
-    <div class="h-1 bg-gradient-to-r from-black via-red-600 to-black my-16"></div>
-  </section>
-
-  <section class="py-16 bg-gray-100">
-    <div class="max-w-6xl mx-auto px-4">
-      <h2 class="text-4xl font-black uppercase mb-12 text-center">The <span class="text-red-600">Core Pillars</span></h2>
-      <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-8">
+  <section class="pillar-band nebula" id="about">
+    <div class="wrap">
+      <h2 class="section-title light">The four pillars</h2>
+      <hr class="section-rule light" />
+      <div class="pillar-grid">
         {
-          pillars.map((pillar) => (
-            <div class="bg-white p-8 shadow-lg border-t-4 border-red-600">
-              <i data-feather={pillar.icon} class="w-12 h-12 mb-4 text-red-600" />
-              <h3 class="text-2xl font-bold mb-3">{pillar.title}</h3>
-              <p class="mb-4">{pillar.blurb}</p>
-              <a href={pillar.href} class="text-red-600 font-bold hover:underline">
-                Explore →
+          pillars.map((pillar) => {
+            const art = pillarArtwork[pillar.id];
+            return (
+              <a class="pillar-card" href={pillar.href}>
+                <ArtFrame src={art.src} alt={art.alt} />
+                <span class="pillar-card-body">
+                  <h3>{pillar.title}</h3>
+                  <p>{pillar.blurb}</p>
+                  <span class="pillar-enter">Enter</span>
+                </span>
               </a>
-            </div>
-          ))
+            );
+          })
         }
       </div>
     </div>
   </section>
 
-  <section class="py-20 max-w-4xl mx-auto px-4">
-    <h2 class="text-4xl font-black uppercase mb-12 text-center">How It <span class="text-red-600">Works</span></h2>
-    <div class="space-y-12">
-      <div class="flex items-start">
-        <div class="bg-red-600 text-white w-12 h-12 flex items-center justify-center font-bold text-xl mr-6 flex-shrink-0">1</div>
-        <div>
-          <h3 class="text-2xl font-bold mb-2">Browse Articles</h3>
-          <p>Find content by topic or search for specific interests</p>
-        </div>
-      </div>
-      <div class="flex items-start">
-        <div class="bg-red-600 text-white w-12 h-12 flex items-center justify-center font-bold text-xl mr-6 flex-shrink-0">2</div>
-        <div>
-          <h3 class="text-2xl font-bold mb-2">Read &amp; Engage</h3>
-          <p>Comment, share, and discuss with fellow readers</p>
-        </div>
-      </div>
-      <div class="flex items-start">
-        <div class="bg-red-600 text-white w-12 h-12 flex items-center justify-center font-bold text-xl mr-6 flex-shrink-0">3</div>
-        <div>
-          <h3 class="text-2xl font-bold mb-2">Submit Writing</h3>
-          <p>Contribute your own principled perspectives</p>
-        </div>
-      </div>
-      <div class="flex items-start">
-        <div class="bg-red-600 text-white w-12 h-12 flex items-center justify-center font-bold text-xl mr-6 flex-shrink-0">4</div>
-        <div>
-          <h3 class="text-2xl font-bold mb-2">Join the Conversation</h3>
-          <p>Create an account to comment and engage with the community</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="py-20 bg-gray-100">
-    <div class="max-w-6xl mx-auto px-4">
-      <h2 class="text-4xl font-black uppercase mb-8 text-center">Who Can <span class="text-red-600">Contribute</span>?</h2>
-      <p class="text-xl text-center mb-12">
-        Serious writers from all backgrounds and skill levels who value truth, reason, and principled discourse are welcome to contribute.
+  <section class="section write-section" id="submit">
+    <div class="wrap write-inner">
+      <p class="story-kicker">Contributors</p>
+      <h2 class="section-title">Write for Pillar &amp; Pew</h2>
+      <hr class="section-rule" />
+      <p class="write-lede">
+        Serious writers who value truth, reason, and principled discourse are welcome — philosophers, writers on the common good, contemplatives, and heirs of the tradition.
       </p>
-      <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-8">
-        <div class="text-center">
-          <i data-feather="book-open" class="w-10 h-10 mx-auto mb-4 text-red-600"></i>
-          <h3 class="font-bold mb-2">Philosophers</h3>
-          <p class="text-sm">Writers on being, knowledge, and the good</p>
-        </div>
-        <div class="text-center">
-          <i data-feather="globe" class="w-10 h-10 mx-auto mb-4 text-red-600"></i>
-          <h3 class="font-bold mb-2">Writers on the Common Good</h3>
-          <p class="text-sm">Governance, great letters, and the arts</p>
-        </div>
-        <div class="text-center">
-          <i data-feather="sun" class="w-10 h-10 mx-auto mb-4 text-red-600"></i>
-          <h3 class="font-bold mb-2">Contemplatives</h3>
-          <p class="text-sm">Writers on prayer and the interior life</p>
-        </div>
-        <div class="text-center">
-          <i data-feather="anchor" class="w-10 h-10 mx-auto mb-4 text-red-600"></i>
-          <h3 class="font-bold mb-2">Heirs of the Tradition</h3>
-          <p class="text-sm">Writers on Scripture, the Fathers, and the liturgy</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="py-20 max-w-4xl mx-auto px-4" id="submit">
-    <h2 class="text-4xl font-black uppercase mb-8 text-center">Your Path to <span class="text-red-600">Publishing</span></h2>
-    <div class="grid md:grid-cols-3 gap-8">
-      <div class="border-2 border-black p-6">
-        <div class="text-5xl font-bold mb-4 text-red-600">1</div>
-        <h3 class="text-xl font-bold mb-2">Read the Guidelines</h3>
-        <p class="mb-4">Understand our submission rules and tone expectations</p>
-        <a href="/guidelines.html" class="text-red-600 font-bold hover:underline">View Guidelines →</a>
-      </div>
-      <div class="border-2 border-black p-6">
-        <div class="text-5xl font-bold mb-4 text-red-600">2</div>
-        <h3 class="text-xl font-bold mb-2">Prepare Your Piece</h3>
-        <p class="mb-4">Structure your arguments and research thoroughly</p>
-        <a href="#contact" class="text-red-600 font-bold hover:underline">Writing Tips →</a>
-      </div>
-      <div class="border-2 border-black p-6">
-        <div class="text-5xl font-bold mb-4 text-red-600">3</div>
-        <h3 class="text-xl font-bold mb-2">Submit &amp; Publish</h3>
-        <p class="mb-4">Send us your work for review and publication</p>
-        <a href="/submit.html" class="text-red-600 font-bold hover:underline">Submit Now →</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="py-20 bg-gray-100" id="articles">
-    <div class="max-w-6xl mx-auto px-4">
-      <h2 class="text-4xl font-black uppercase mb-12 text-center">Featured <span class="text-red-600">Articles</span></h2>
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {articles.map((article) => <ArticleCard article={article} variant="home" />)}
-        <article class="bg-white shadow-lg overflow-hidden transition-transform hover:transform hover:-translate-y-1">
-          <div class="w-full h-48 bg-gradient-to-br from-gray-800 to-black flex items-center justify-center">
-            <div class="text-center">
-              <i data-feather="book-open" class="w-16 h-16 mx-auto mb-2 text-red-600"></i>
-              <p class="text-white font-bold">Philosophy</p>
-            </div>
-          </div>
-          <div class="p-6">
-            <h3 class="text-2xl font-bold mb-2">Essentially Human</h3>
-            <p class="text-gray-600 mb-4">What defines human being in an age of artificial intelligence?</p>
-            <a href="/essentially-human.html" class="text-red-600 font-bold hover:underline">Read More →</a>
-          </div>
-        </article>
-      </div>
-      <p class="text-center mt-10 text-sm text-gray-500">
-        Browse by pillar:&nbsp;<a href="/philosophy.html" class="text-red-600 font-bold hover:underline">Philosophy</a>&nbsp;·&nbsp;<a href="/culture.html" class="text-red-600 font-bold hover:underline">Culture</a>&nbsp;·&nbsp;<a href="/mysticism.html" class="text-red-600 font-bold hover:underline">Mysticism</a>&nbsp;·&nbsp;<a href="/tradition.html" class="text-red-600 font-bold hover:underline">Tradition</a>
+      <ol class="write-steps">
+        <li>
+          <span class="step-number">1</span>
+          <span>
+            <strong>Read the guidelines.</strong>{' '}
+            Length, tone, and what each pillar publishes.{' '}
+            <a href="/guidelines.html">View guidelines</a>
+          </span>
+        </li>
+        <li>
+          <span class="step-number">2</span>
+          <span>
+            <strong>Prepare the essay.</strong>{' '}
+            Make an argument, cite a source, and name the pillar.
+          </span>
+        </li>
+        <li>
+          <span class="step-number">3</span>
+          <span>
+            <strong>Send the manuscript.</strong>{' '}
+            A link, a file, or a pasted draft.{' '}
+            <a href="/submit.html">Submit a piece</a>
+          </span>
+        </li>
+      </ol>
+      <p class="write-note">
+        Questions belong on the <a href="/contact.html">contact form</a>. An account is only for comments —
+        <a href="/login.html">log in</a> or <a href="/register.html">create one</a>.
       </p>
     </div>
   </section>
 
-  <section class="py-20 max-w-4xl mx-auto px-4">
-    <h2 class="text-4xl font-black uppercase mb-12 text-center">Common <span class="text-red-600">Questions</span></h2>
-    <div class="space-y-4">
-      <details class="border-b border-gray-300 pb-4">
-        <summary class="font-bold text-lg cursor-pointer">What topics are accepted?</summary>
-        <p class="mt-2">Topics will fall under the four pillars: <strong>Philosophy</strong> treats questions of ultimate reality in pursuit of Truth. <strong>Culture</strong> treats great literature, the arts, and current events in pursuit of the Good. <strong>Mysticism</strong> treats questions of ultimate reality through ascetic labor. <strong>Tradition</strong> treats what has been handed on from the past.</p>
-      </details>
-      <details class="border-b border-gray-300 pb-4">
-        <summary class="font-bold text-lg cursor-pointer">How do I submit an essay?</summary>
-        <p class="mt-2">Use the form on the <a href="/submit.html" class="text-red-600 font-bold hover:underline">Submit</a> page. Send a Google Doc or other draft link, paste the draft, or attach a .docx, .doc, .pdf, .txt, or .md file no larger than 5 MB. Name the pillar and the title, and add a short note about yourself. Read the <a href="/guidelines.html" class="text-red-600 font-bold hover:underline">guidelines</a> first.</p>
-      </details>
-      <details class="border-b border-gray-300 pb-4">
-        <summary class="font-bold text-lg cursor-pointer">How do I reach the editors?</summary>
-        <p class="mt-2">Use the form on the <a href="/contact.html" class="text-red-600 font-bold hover:underline">Contact</a> page. We aim to answer within a few days.</p>
-      </details>
-      <details class="border-b border-gray-300 pb-4">
-        <summary class="font-bold text-lg cursor-pointer">What is the comment policy?</summary>
-        <p class="mt-2">Argument is welcome. Charity is required. Personal attacks are removed. An account is required to comment.</p>
-      </details>
-      <details class="border-b border-gray-300 pb-4">
-        <summary class="font-bold text-lg cursor-pointer">When will I hear about a submission?</summary>
-        <p class="mt-2">Submissions are read within two to three weeks. A reply is sent only when a piece is accepted.</p>
-      </details>
-    </div>
-  </section>
-
-  <section class="py-20 bg-red-600 text-white">
-    <div class="max-w-4xl mx-auto px-4 text-center">
-      <h2 class="text-4xl font-black uppercase mb-4">Join the Conversation</h2>
-      <p class="text-xl mb-8">Create an account to comment and engage with our articles</p>
-      <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <a href="/login.html" class="bg-black text-white px-8 py-3 font-bold uppercase tracking-wider hover:bg-gray-900 transition">Login</a>
-        <a href="/register.html" class="bg-white text-red-600 px-8 py-3 font-bold uppercase tracking-wider hover:bg-gray-100 transition">Create Account</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="py-20 max-w-4xl mx-auto px-4" id="contact">
-    <h2 class="text-4xl font-black uppercase mb-8 text-center">Get in <span class="text-red-600">Touch</span></h2>
-    <div class="text-center">
-      <p class="text-xl mb-6">Have questions or want to submit your work?</p>
-      <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <a href="/contact.html" class="inline-block bg-red-600 hover:bg-red-700 text-white px-8 py-3 rounded-none font-bold uppercase tracking-wider transition">
-          Contact Us
-        </a>
-        <a href="/submit.html" class="inline-block border-2 border-black hover:bg-black hover:text-white text-black px-8 py-3 rounded-none font-bold uppercase tracking-wider transition">
-          Submit a Piece
-        </a>
+  <section class="section faq-section">
+    <div class="wrap faq">
+      <h2 class="section-title">Common questions</h2>
+      <hr class="section-rule" />
+      <div class="faq-list">
+        <details>
+          <summary>What topics are accepted?</summary>
+          <p>Topics will fall under the four pillars: <strong>Philosophy</strong> treats questions of ultimate reality in pursuit of Truth. <strong>Culture</strong> treats great literature, the arts, and current events in pursuit of the Good. <strong>Mysticism</strong> treats questions of ultimate reality through ascetic labor. <strong>Tradition</strong> treats what has been handed on from the past.</p>
+        </details>
+        <details>
+          <summary>How do I submit an essay?</summary>
+          <p>Use the form on the <a href="/submit.html">Submit</a> page. Send a Google Doc or other draft link, paste the draft, or attach a .docx, .doc, .pdf, .txt, or .md file no larger than 5 MB. Name the pillar and the title, and add a short note about yourself. Read the <a href="/guidelines.html">guidelines</a> first.</p>
+        </details>
+        <details>
+          <summary>How do I reach the editors?</summary>
+          <p>Use the form on the <a href="/contact.html">Contact</a> page. We aim to answer within a few days.</p>
+        </details>
+        <details>
+          <summary>What is the comment policy?</summary>
+          <p>Argument is welcome. Charity is required. Personal attacks are removed. An account is required to comment.</p>
+        </details>
+        <details>
+          <summary>When will I hear about a submission?</summary>
+          <p>Submissions are read within two to three weeks. A reply is sent only when a piece is accepted.</p>
+        </details>
       </div>
     </div>
   </section>

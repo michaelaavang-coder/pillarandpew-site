@@ -58,23 +58,23 @@
     var mobileMenuBtn = document.getElementById('mobile-menu-btn');
     var mobileMenu = document.getElementById('mobile-menu');
     if (mobileMenuBtn && mobileMenu) {
-      mobileMenuBtn.addEventListener('click', function () {
-        mobileMenu.classList.toggle('hidden');
+      function setMenuOpen(isOpen) {
+        mobileMenu.classList.toggle('hidden', !isOpen);
+        mobileMenuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        mobileMenuBtn.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
         var icon = mobileMenuBtn.querySelector('i');
         if (icon) {
-          var isOpen = !mobileMenu.classList.contains('hidden');
           icon.setAttribute('data-feather', isOpen ? 'x' : 'menu');
           replaceFeather();
         }
+      }
+
+      mobileMenuBtn.addEventListener('click', function () {
+        setMenuOpen(mobileMenu.classList.contains('hidden'));
       });
       mobileMenu.querySelectorAll('a').forEach(function (link) {
         link.addEventListener('click', function () {
-          mobileMenu.classList.add('hidden');
-          var icon = mobileMenuBtn.querySelector('i');
-          if (icon) {
-            icon.setAttribute('data-feather', 'menu');
-            replaceFeather();
-          }
+          setMenuOpen(false);
         });
       });
     }
