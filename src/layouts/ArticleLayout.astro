@@ -33,7 +33,6 @@ const publishedTime = article.data.date.toISOString();
   image={socialImage}
   imageAlt={`${article.data.title} — ${site.name}`}
   publishedTime={publishedTime}
-  author={article.data.author}
 >
   <div class="fn-tooltip" id="fnTooltip"></div>
   <main class="essay-page">
@@ -43,7 +42,6 @@ const publishedTime = article.data.date.toISOString();
       <h1 class="essay-title">{article.data.title}</h1>
 
       {article.data.subtitle && <p class="essay-deck">{article.data.subtitle}</p>}
-      {article.data.author && <p class="essay-byline">By {article.data.author}</p>}
 
       <div class="essay-meta">
         <a class="essay-pillar" href={category.href}>{category.title}</a>

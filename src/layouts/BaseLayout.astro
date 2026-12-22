@@ -19,7 +19,6 @@ interface Props {
   image?: string;
   imageAlt?: string;
   publishedTime?: string;
-  author?: string;
 }
 
 const {
@@ -30,7 +29,6 @@ const {
   image = SITE_OG_PATH,
   imageAlt = `${site.name} — ${site.description}`,
   publishedTime,
-  author,
 } = Astro.props;
 const canonical = new URL(canonicalPath(Astro.url.pathname), site.url);
 const imageUrl = absoluteUrl(image);
@@ -63,7 +61,6 @@ const imageUrl = absoluteUrl(image);
         <meta property="article:published_time" content={publishedTime} />
       )
     }
-    {ogType === 'article' && author && <meta property="article:author" content={author} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
