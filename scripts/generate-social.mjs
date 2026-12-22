@@ -207,7 +207,7 @@ function goldRule(width = 72) {
   });
 }
 
-function ogCard({ kicker, title, subtitle, author, artSrc, footer }) {
+function ogCard({ kicker, title, subtitle, footerNote, artSrc, footer }) {
   return h(
     'div',
     {
@@ -357,7 +357,7 @@ function ogCard({ kicker, title, subtitle, author, artSrc, footer }) {
                 color: palette.muted,
               },
             },
-            author || 'Pillar & Pew',
+            footerNote || 'Pillar & Pew',
           ),
           h(
             'div',
@@ -379,7 +379,7 @@ function ogCard({ kicker, title, subtitle, author, artSrc, footer }) {
   );
 }
 
-function storyCard({ kicker, title, subtitle, author, artSrc }) {
+function storyCard({ kicker, title, subtitle, artSrc }) {
   return h(
     'div',
     {
@@ -505,15 +505,16 @@ function storyCard({ kicker, title, subtitle, author, artSrc }) {
         {
           style: {
             display: 'flex',
-            marginTop: 18,
+            marginTop: 22,
             fontFamily: 'Inter',
             fontWeight: 500,
-            fontSize: 18,
-            letterSpacing: '0.04em',
-            color: palette.muted,
+            fontSize: 16,
+            letterSpacing: '0.14em',
+            textTransform: 'uppercase',
+            color: palette.goldSoft,
           },
         },
-        author || 'Pillar & Pew',
+        'pillarandpew.com',
       ),
     ),
     // Quiet reading field: even, low-contrast, empty of ornament so a Story quote can sit on top.
@@ -546,7 +547,7 @@ async function main() {
       kicker: 'A contemplative journal',
       title: 'Pillar & Pew',
       subtitle: 'Philosophy, Culture, Mysticism, and Tradition',
-      author: 'Serious ideas without the academic theatre.',
+      footerNote: 'Serious ideas without the academic theatre.',
       artSrc: siteArt,
       footer: 'pillarandpew.com',
     }),
@@ -566,7 +567,6 @@ async function main() {
         kicker,
         title: data.title,
         subtitle: data.subtitle,
-        author: data.author,
         artSrc: ogArt,
         footer: 'pillarandpew.com',
       }),
@@ -579,7 +579,6 @@ async function main() {
         kicker,
         title: data.title,
         subtitle: data.subtitle,
-        author: data.author,
         artSrc: storyArt,
       }),
       STORY,

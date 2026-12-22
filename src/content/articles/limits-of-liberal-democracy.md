@@ -8,7 +8,6 @@ excerpt: "Strauss, Catholic Natural Law, and Nietzsche's Natural Aristocracy ill
 readTime: "20 min read"
 featured: true
 commentsEnabled: false
-author: "Michael Aavang"
 subtitle: "Strauss’s Classical Natural Right, Catholic Natural Law, and Nietzsche’s Natural Aristocracy"
 icon: "globe"
 badge: "Culture"

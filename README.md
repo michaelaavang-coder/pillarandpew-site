@@ -16,7 +16,6 @@ excerpt: "One or two sentences for cards, search, and the RSS feed."
 readTime: "6 min read"
 featured: true
 commentsEnabled: true
-author: "Your Name"
 subtitle: "Optional deck under the title."
 icon: book-open
 ---

@@ -14,6 +14,7 @@ const articles = defineCollection({
     readTime: z.string(),
     featured: z.boolean().default(false),
     commentsEnabled: z.boolean().default(false),
+    /** Accepted so older essays still build. Never rendered or emitted. */
     author: z.string().optional(),
     subtitle: z.string().optional(),
     /** Feather icon name for cards. */

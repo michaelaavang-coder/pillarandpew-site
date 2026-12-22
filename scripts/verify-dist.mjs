@@ -190,7 +190,16 @@ if (failures.length === 0) {
   expect(juridical, 'name="twitter:description"', 'juridical twitter description');
   expect(juridical, 'name="twitter:image" content="https://pillarandpew.com/social/the-juridical-animal-og.png"', 'juridical twitter image');
   expect(juridical, 'property="article:published_time"', 'juridical published time');
-  expect(juridical, 'property="article:author" content="Michael Aavang"', 'juridical author');
+  reject(juridical, 'article:author', 'juridical author');
+  reject(juridical, 'name="author"', 'juridical author meta');
+  reject(juridical, 'Michael Aavang', 'juridical author name');
+  reject(juridical, 'Aavang', 'juridical author surname');
+  reject(juridical, 'essay-byline', 'juridical byline');
+  reject(limits, 'article:author', 'limits author');
+  reject(limits, 'Michael Aavang', 'limits author name');
+  reject(limits, 'Aavang', 'limits author surname');
+  reject(aquinas, 'article:author', 'aquinas author');
+  reject(theologians, 'article:author', 'theologians author');
   expect(juridical, 'data-share-bar', 'juridical share bar');
   expect(juridical, '/social/the-juridical-animal-story.png', 'juridical story card');
   expect(juridical, '/scripts/share.js', 'juridical share script');
@@ -242,7 +251,7 @@ if (failures.length === 0) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       const full = path.join(dir, entry.name);
       if (entry.isDirectory()) walk(full);
-      else if (/\.(html|xml|txt|js|css|svg|mjs)$/i.test(entry.name)) textFiles.push(full);
+      else if (/\.(html|xml|txt|js|css|svg|mjs|json)$/i.test(entry.name)) textFiles.push(full);
     }
   };
   walk(dist);
@@ -252,6 +261,12 @@ if (failures.length === 0) {
     const rel = path.relative(dist, file);
     if (html.includes('yourdomain.com')) failures.push(`${rel} contains yourdomain.com`);
     if (html.includes('hello@pillarandpew.com')) failures.push(`${rel} still exposes the public mailbox`);
+    if (/\.(html|xml|json)$/i.test(file)) {
+      if (html.includes('Michael Aavang')) failures.push(`${rel} still contains an author name`);
+      if (html.includes('Aavang')) failures.push(`${rel} still contains an author surname`);
+      if (html.includes('article:author')) failures.push(`${rel} still emits article:author`);
+      if (html.includes('name="author"')) failures.push(`${rel} still emits name="author"`);
+    }
     const lowered = html.toLowerCase();
     for (const needle of banned) {
       if (lowered.includes(needle)) failures.push(`${rel} contains removed phrase "${needle}"`);

@@ -8,7 +8,6 @@ excerpt: "Aristotle, Aquinas, and Strauss on why the modern corporation is not a
 readTime: "15 min read"
 featured: true
 commentsEnabled: false
-author: "Michael Aavang"
 subtitle: "On the Modern Corporation and Teleology of Work"
 icon: "briefcase"
 badge: "Philosophy"
