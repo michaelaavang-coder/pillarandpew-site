@@ -32,6 +32,8 @@ A claim that needs a note.[^1]
 
 `category` is `philosophy`, `culture`, `mysticism`, or `tradition`. That choice places the essay on the matching pillar page. `featured: true` also puts it on the homepage. `commentsEnabled: true` turns on the existing Google Apps Script comment form. `icon` is a [Feather](https://feathericons.com/) name.
 
+Optional `socialImage` overrides the generated Open Graph card. Optional `socialDescription` overrides `excerpt` in share previews.
+
 Set `draft: true` to keep an essay out of the build. Optional `paymentLink` is a Stripe Payment Link (`https://buy.stripe.com/…`) for that essay only. A site-wide link can live in `stripePaymentLink` inside `src/config.ts`; leave it empty until checkout is ready.
 
 Tables, footnotes, and emphasis are normal Markdown. The older essays keep a few HTML blocks (the footnote tooltips in *The Limits of Liberal Democracy* and the callout in *The Artificial Body*). New essays do not need that.
@@ -54,7 +56,7 @@ npm run build
 npm run preview
 ```
 
-`npm run build` writes `dist/`. `npm run verify` checks that every expected page, the sitemap, `rss.xml`, and `robots.txt` are present and that internal `.html` links resolve.
+`npm run build` writes `dist/`. Before Astro builds, `scripts/generate-social.mjs` draws Open Graph cards (`/social/<slug>-og.png`, `/social/site-og.png`) and Instagram Story cards (`/social/<slug>-story.png`) with locally bundled fonts. `npm run verify` checks that every expected page, the social images, the sitemap, `rss.xml`, and `robots.txt` are present and that internal `.html` links resolve.
 
 ## Hostinger auto-deploy
 

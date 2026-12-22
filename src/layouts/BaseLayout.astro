@@ -4,16 +4,36 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../config';
 import { canonicalPath } from '../lib/articles';
+import {
+  OG_HEIGHT,
+  OG_WIDTH,
+  SITE_OG_PATH,
+  absoluteUrl,
+} from '../lib/social';
 
 interface Props {
   title: string;
   description?: string;
   keywords?: string;
   ogType?: 'website' | 'article';
+  image?: string;
+  imageAlt?: string;
+  publishedTime?: string;
+  author?: string;
 }
 
-const { title, description = site.description, keywords, ogType = 'website' } = Astro.props;
+const {
+  title,
+  description = site.description,
+  keywords,
+  ogType = 'website',
+  image = SITE_OG_PATH,
+  imageAlt = `${site.name} — ${site.description}`,
+  publishedTime,
+  author,
+} = Astro.props;
 const canonical = new URL(canonicalPath(Astro.url.pathname), site.url);
+const imageUrl = absoluteUrl(image);
 ---
 
 <!doctype html>
@@ -29,6 +49,21 @@ const canonical = new URL(canonicalPath(Astro.url.pathname), site.url);
     <meta property="og:description" content={description} />
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonical.href} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content={String(OG_WIDTH)} />
+    <meta property="og:image:height" content={String(OG_HEIGHT)} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    {
+      ogType === 'article' && publishedTime && (
+        <meta property="article:published_time" content={publishedTime} />
+      )
+    }
+    {ogType === 'article' && author && <meta property="article:author" content={author} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

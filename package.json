@@ -4,7 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "generate-social": "node scripts/generate-social.mjs",
+    "predev": "node scripts/generate-social.mjs",
     "dev": "astro dev",
+    "prebuild": "node scripts/generate-social.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "verify": "node scripts/verify-dist.mjs"
@@ -15,8 +18,14 @@
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/source-serif-4": "^5.3.2",
+    "@resvg/resvg-js": "^2.6.2",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.2",
+    "satori": "^0.67.1",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5"
   }
 }
