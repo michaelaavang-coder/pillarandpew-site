@@ -9,7 +9,7 @@ readTime: "15 min read"
 featured: true
 commentsEnabled: false
 author: "Michael Aavang"
-subtitle: "On Corporate Forms and the Deformation of Human Life"
+subtitle: "On the Modern Corporation and Teleology of Work"
 icon: "briefcase"
 badge: "Philosophy"
 keywords: "corporation, natural law, Aquinas, Aristotle, Strauss, philosophy, corporate form, work, common good"
