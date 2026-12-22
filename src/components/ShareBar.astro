@@ -1,0 +1,74 @@
+---
+interface Props {
+  title: string;
+  url: string;
+  description?: string;
+  storyHref?: string;
+  compact?: boolean;
+}
+
+const { title, url, description = '', storyHref, compact = false } = Astro.props;
+const encodedUrl = encodeURIComponent(url);
+const encodedTitle = encodeURIComponent(title);
+const mailBody = encodeURIComponent(`${title}\n\n${description ? `${description}\n\n` : ''}${url}`);
+---
+
+<nav
+  class:list={['share-bar', compact && 'share-bar-compact']}
+  aria-label="Share this essay"
+  data-share-bar
+  data-share-title={title}
+  data-share-url={url}
+  data-share-text={description}
+>
+  <p class="share-bar-label">Share</p>
+  <ul class="share-bar-list">
+    <li>
+      <button class="share-bar-btn" type="button" data-share-copy>
+        Copy link
+      </button>
+    </li>
+    <li>
+      <a
+        class="share-bar-btn"
+        href={`https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`}
+        target="_blank"
+        rel="noopener noreferrer">X</a
+      >
+    </li>
+    <li>
+      <a
+        class="share-bar-btn"
+        href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
+        target="_blank"
+        rel="noopener noreferrer">LinkedIn</a
+      >
+    </li>
+    <li>
+      <a
+        class="share-bar-btn"
+        href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
+        target="_blank"
+        rel="noopener noreferrer">Facebook</a
+      >
+    </li>
+    <li>
+      <a class="share-bar-btn" href={`mailto:?subject=${encodedTitle}&body=${mailBody}`}>Email</a>
+    </li>
+    {
+      storyHref && (
+        <li>
+          <a class="share-bar-btn" href={storyHref} download>
+            Story card
+          </a>
+        </li>
+      )
+    }
+    <li data-share-native hidden>
+      <button class="share-bar-btn" type="button" data-share-native-btn>
+        Share
+      </button>
+    </li>
+  </ul>
+  <p class="share-bar-status" data-share-status role="status" aria-live="polite"></p>
+</nav>

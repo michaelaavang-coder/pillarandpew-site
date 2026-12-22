@@ -2,10 +2,13 @@
 import BaseLayout from './BaseLayout.astro';
 import ArtFrame from '../components/ArtFrame.astro';
 import Comments from '../components/Comments.astro';
+import ShareBar from '../components/ShareBar.astro';
 import SupportSlot from '../components/SupportSlot.astro';
+import { site } from '../config';
 import { categories, type CategoryId } from '../data/categories';
 import { artworkForArticle } from '../lib/artwork';
-import { formatDate, type Article } from '../lib/articles';
+import { articleHref, formatDate, type Article } from '../lib/articles';
+import { absoluteUrl, articleOgPath, articleStoryPath } from '../lib/social';
 
 interface Props {
   article: Article;
@@ -15,13 +18,22 @@ const { article } = Astro.props;
 const category = categories[article.data.category as CategoryId];
 const published = article.data.dateLabel || formatDate(article.data.date);
 const art = artworkForArticle(article.id, article.data.category);
+const canonical = absoluteUrl(articleHref(article));
+const socialDescription = article.data.socialDescription || article.data.excerpt;
+const socialImage = article.data.socialImage || articleOgPath(article.id);
+const storyHref = articleStoryPath(article.id);
+const publishedTime = article.data.date.toISOString();
 ---
 
 <BaseLayout
   title={`${article.data.title} | Pillar & Pew`}
-  description={article.data.excerpt}
+  description={socialDescription}
   keywords={article.data.keywords}
   ogType="article"
+  image={socialImage}
+  imageAlt={`${article.data.title} — ${site.name}`}
+  publishedTime={publishedTime}
+  author={article.data.author}
 >
   <div class="fn-tooltip" id="fnTooltip"></div>
   <main class="essay-page">
@@ -50,6 +62,14 @@ const art = artworkForArticle(article.id, article.data.category);
         </span>
       </div>
 
+      <ShareBar
+        title={article.data.title}
+        url={canonical}
+        description={socialDescription}
+        storyHref={storyHref}
+        compact
+      />
+
       <ArtFrame src={art.src} alt={art.alt} eager />
 
       <div class="article-content">
@@ -57,6 +77,13 @@ const art = artworkForArticle(article.id, article.data.category);
       </div>
 
       <SupportSlot paymentLink={article.data.paymentLink} />
+
+      <ShareBar
+        title={article.data.title}
+        url={canonical}
+        description={socialDescription}
+        storyHref={storyHref}
+      />
 
       <div class="essay-actions">
         <a class="btn btn-oxblood" href={category.href}>&larr; {category.title}</a>
@@ -68,6 +95,7 @@ const art = artworkForArticle(article.id, article.data.category);
   {article.data.commentsEnabled && <Comments articleId={article.id} />}
 
   <script slot="scripts" is:inline src="/scripts/footnotes.js"></script>
+  <script slot="scripts" is:inline src="/scripts/share.js"></script>
   {
     article.data.commentsEnabled && (
       <script is:inline slot="scripts" define:vars={{ articleId: article.id }}>

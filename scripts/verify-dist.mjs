@@ -27,6 +27,16 @@ const required = [
   'articles/limits-of-liberal-democracy.html',
   'articles/the-juridical-animal.html',
   'articles/theologians-of-the-future.html',
+  'social/site-og.png',
+  'social/aquinas-natural-law-2026-og.png',
+  'social/aquinas-natural-law-2026-story.png',
+  'social/limits-of-liberal-democracy-og.png',
+  'social/limits-of-liberal-democracy-story.png',
+  'social/the-juridical-animal-og.png',
+  'social/the-juridical-animal-story.png',
+  'social/theologians-of-the-future-og.png',
+  'social/theologians-of-the-future-story.png',
+  'scripts/share.js',
 ];
 
 const forbidden = [
@@ -156,7 +166,12 @@ if (failures.length === 0) {
   reject(index, 'Philosophy &amp; Reason', 'index');
   reject(philosophy, 'article-demo-with-comments.html', 'philosophy');
   reject(index, 'yourdomain.com/misty-forest.avif', 'index');
-  reject(index, 'og:image', 'index');
+  expect(index, 'property="og:image" content="https://pillarandpew.com/social/site-og.png"', 'index og image');
+  expect(index, 'property="og:image:width" content="1200"', 'index og width');
+  expect(index, 'property="og:image:height" content="630"', 'index og height');
+  expect(index, 'property="og:site_name" content="Pillar &amp; Pew"', 'index og site name');
+  expect(index, 'name="twitter:card" content="summary_large_image"', 'index twitter card');
+  expect(index, 'name="twitter:image" content="https://pillarandpew.com/social/site-og.png"', 'index twitter image');
   reject(index, phrase(['gu', 'ns-gear.html']), 'index');
   reject(index, phrase(['hot-', 'takes-culture.html']), 'index');
   expect(aquinas, 'https://pillarandpew.com/articles/aquinas-natural-law-2026.html', 'aquinas canonical');
@@ -169,7 +184,20 @@ if (failures.length === 0) {
   expect(limits, 'class="fn"', 'limits footnote markers');
   expect(limits, 'id="fnTooltip"', 'limits tooltip');
   expect(juridical, '<sup>1</sup>', 'juridical notes');
+  expect(juridical, 'property="og:image" content="https://pillarandpew.com/social/the-juridical-animal-og.png"', 'juridical og image');
+  expect(juridical, 'name="twitter:card" content="summary_large_image"', 'juridical twitter card');
+  expect(juridical, 'name="twitter:title"', 'juridical twitter title');
+  expect(juridical, 'name="twitter:description"', 'juridical twitter description');
+  expect(juridical, 'name="twitter:image" content="https://pillarandpew.com/social/the-juridical-animal-og.png"', 'juridical twitter image');
+  expect(juridical, 'property="article:published_time"', 'juridical published time');
+  expect(juridical, 'property="article:author" content="Michael Aavang"', 'juridical author');
+  expect(juridical, 'data-share-bar', 'juridical share bar');
+  expect(juridical, '/social/the-juridical-animal-story.png', 'juridical story card');
+  expect(juridical, '/scripts/share.js', 'juridical share script');
+  expect(aquinas, 'property="og:image" content="https://pillarandpew.com/social/aquinas-natural-law-2026-og.png"', 'aquinas og image');
+  expect(limits, 'property="og:image" content="https://pillarandpew.com/social/limits-of-liberal-democracy-og.png"', 'limits og image');
   expect(theologians, 'Theologians of the Future', 'theologians');
+  expect(theologians, 'property="og:image" content="https://pillarandpew.com/social/theologians-of-the-future-og.png"', 'theologians og image');
   expect(login, 'id="loginForm"', 'login');
   expect(login, 'id="email"', 'login');
   expect(login, 'id="password"', 'login');
@@ -188,6 +216,26 @@ if (failures.length === 0) {
   expect(rss, 'Aquinas on Natural Law in 2026', 'rss');
   reject(rss, phrase(['pis', 'tol-opt', 'ics']), 'rss');
   reject(rss, phrase(['shoot', 'ing-sports']), 'rss');
+
+  const pngSize = (rel, width, height) => {
+    const buf = fs.readFileSync(path.join(dist, rel));
+    if (buf.length < 24 || buf.toString('ascii', 1, 4) !== 'PNG') {
+      failures.push(`${rel} is not a PNG`);
+      return;
+    }
+    const actualWidth = buf.readUInt32BE(16);
+    const actualHeight = buf.readUInt32BE(20);
+    if (actualWidth !== width || actualHeight !== height) {
+      failures.push(`${rel} is ${actualWidth}×${actualHeight}, expected ${width}×${height}`);
+    }
+  };
+
+  pngSize('social/site-og.png', 1200, 630);
+  pngSize('social/the-juridical-animal-og.png', 1200, 630);
+  pngSize('social/the-juridical-animal-story.png', 1080, 1920);
+  pngSize('social/aquinas-natural-law-2026-story.png', 1080, 1920);
+  pngSize('social/limits-of-liberal-democracy-og.png', 1200, 630);
+  pngSize('social/theologians-of-the-future-story.png', 1080, 1920);
 
   const textFiles = [];
   const walk = (dir) => {

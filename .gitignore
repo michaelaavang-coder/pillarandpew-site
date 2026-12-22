@@ -6,3 +6,4 @@ dist/
 .env
 .env.*
 public/api/config.php
+public/social/*.png

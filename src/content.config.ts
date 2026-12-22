@@ -21,6 +21,10 @@ const articles = defineCollection({
     /** Short label on category cards, e.g. "Philosophy" or "Tradition". */
     badge: z.string().optional(),
     keywords: z.string().optional(),
+    /** Optional Open Graph / X image. Falls back to the generated `/social/<slug>-og.png`. */
+    socialImage: z.string().optional(),
+    /** Optional share description. Falls back to `excerpt`. */
+    socialDescription: z.string().optional(),
     /** Extra meta chip, e.g. "21 citations". */
     metaNote: z.string().optional(),
     /** Stripe Payment Link for this essay. Overrides the site-wide link. */
